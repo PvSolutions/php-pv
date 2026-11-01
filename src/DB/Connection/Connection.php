@@ -286,7 +286,7 @@ class Connection
 	}
 	public function SortSqlParamSpec($param1, $param2)
 	{
-		return strlen("$param1") < strlen("$param2") ;
+		return strlen("$param2") <=> strlen("$param1") ;
 	}
 	public function GetParamListFromValues($prefix, $values)
 	{
