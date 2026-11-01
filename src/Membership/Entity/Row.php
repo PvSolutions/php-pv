@@ -29,7 +29,7 @@ class Row
 	{
 		$result = $valeur ;
 		$result = str_replace(array(' ', "\r", "\n", "\t"), '_', $result) ;
-		$result = preg_replace_callback('/(_| |\-)([a-z0-9])/i', create_function('$matches', 'return strtoupper($matches[2]) ;'), $result) ;
+		$result = preg_replace_callback('/(_| |\-)([a-z0-9])/i', function($matches) { return strtoupper($matches[2]) ; }, $result) ;
 		return $result ;
 	}
 	public function EncodeAttrName($valeur)

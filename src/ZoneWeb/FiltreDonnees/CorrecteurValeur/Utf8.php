@@ -7,7 +7,7 @@ class Utf8 extends \Pv\ZoneWeb\FiltreDonnees\CorrecteurValeur\Correcteur
 {
 	public function Applique($valeur, & $filtre)
 	{
-		return utf8_encode($valeur) ;
+		return $this->iso8859_1_to_utf8($valeur) ;
 	}
 	public function iso8859_1_to_utf8(string $s): string {
 		$s .= $s;

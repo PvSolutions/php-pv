@@ -2,7 +2,6 @@
 
 namespace Pv ;
 
-#[\AllowDynamicProperties]
 class Misc
 {
 	public static function try_session_start()
@@ -48,7 +47,7 @@ class Misc
 	{
 		global $word_separator ;
 		$word_sep = join('|', $word_separator) ;
-		$res = split($word_sep, $text) ;
+		$res = preg_split('#'.$word_sep.'#', $text) ;
 		$words = array() ;
 		foreach($res as $i => $word_res)
 		{
@@ -816,7 +815,7 @@ class Misc
 	public static function array_assign_value($haystack, $keys=array(), $default_value="")
 	{
 		$result = $haystack ;
-		while(list($i, $key) = each($keys))
+		foreach($keys as $i => $key)
 		{
 			if(! isset($result[$key]))
 			{
@@ -1022,7 +1021,7 @@ class Misc
 		$key_names = array_keys($defs) ;
 		$data = \Pv\Misc::array_assign_value($data, $key_names, '') ;
 		$ok = 1 ;
-		while(list($i, $key_name) = each($key_names))
+		foreach($key_names as $i => $key_name)
 		{
 			$data[$key_name] = \Pv\Misc::_cast_value($data[$key_name], $defs[$key_name], null) ;
 			if($ok)
