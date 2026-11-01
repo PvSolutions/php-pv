@@ -450,7 +450,7 @@ class Oracle extends \Pv\DB\Connection\Connection
 			return $stmt ;
 		}
 		$this->ClearConnectionException() ;
-		$outResults = \Pv\Misc::array_fill_keys($outParams, "") ;
+		$outResults = array_fill_keys($outParams, "") ;
 		$sql = $this->CallStoredProcSqlInto($storedProc, $params, $outParams) ;
 		$stmt = $this->PrepareSqlInto($sql, $outResults, $params) ;
 		if($stmt === false)
