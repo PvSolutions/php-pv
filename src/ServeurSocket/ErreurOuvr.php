@@ -9,6 +9,6 @@ class ErreurOuvr
 	public $Contenu ;
 	public function Trouve()
 	{
-		return $this->No != '' ;
+		return ! empty($this->No) ;
 	}
 }
