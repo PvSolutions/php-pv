@@ -66,7 +66,7 @@ class Parser
 				$this->ParseData($data, feof($fp)) ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->ErrorString = $ex->getMessage() ;
 		}

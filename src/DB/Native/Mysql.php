@@ -234,7 +234,7 @@ FROM information_schema.TABLES WHERE TABLE_SCHEMA = :schema AND TABLE_NAME = :ta
 				$this->SetConnectionException(mysql_error()) ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -251,7 +251,7 @@ FROM information_schema.TABLES WHERE TABLE_SCHEMA = :schema AND TABLE_NAME = :ta
 		{
 			$this->StoredProcQuery = mysql_query($this->CallStoredProcSql($procName, $params), $this->StoredProcConnection) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		if($this->StoredProcQuery == false)
@@ -318,7 +318,7 @@ FROM information_schema.TABLES WHERE TABLE_SCHEMA = :schema AND TABLE_NAME = :ta
 				$res = 1 ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -345,7 +345,7 @@ FROM information_schema.TABLES WHERE TABLE_SCHEMA = :schema AND TABLE_NAME = :ta
 				$res = 1 ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -383,7 +383,7 @@ FROM information_schema.TABLES WHERE TABLE_SCHEMA = :schema AND TABLE_NAME = :ta
 			}
 			$this->LaunchSqlProfiler($sql, strval($res), $exceptionMsg) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -404,7 +404,7 @@ FROM information_schema.TABLES WHERE TABLE_SCHEMA = :schema AND TABLE_NAME = :ta
 				$row = array_map(array(& $this, "DecodeRowValue"), $row) ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -423,7 +423,7 @@ FROM information_schema.TABLES WHERE TABLE_SCHEMA = :schema AND TABLE_NAME = :ta
 				}
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		$this->AutoFinalConnection() ;
@@ -481,7 +481,7 @@ FROM information_schema.TABLES WHERE TABLE_SCHEMA = :schema AND TABLE_NAME = :ta
 				$this->Connection = false ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $res ;

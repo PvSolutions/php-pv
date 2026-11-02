@@ -90,7 +90,7 @@ class ServeurSocket extends \Pv\ServicePersist\ServicePersist
 				{
 					$ok = fputs($this->FluxEnvoi, $ctnEncode) ;
 				}
-				catch(Exception $ex)
+				catch(\Exception $ex)
 				{
 					$msgErreur = $ex->getMessage() ;
 				}

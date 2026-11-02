@@ -37,7 +37,7 @@ class SqlLite extends \Pv\DB\Connection\Connection
 				$OK = 1 ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 	}
@@ -78,7 +78,7 @@ class SqlLite extends \Pv\DB\Connection\Connection
 			}
 			$this->LaunchSqlProfiler($sql, strval($res), $exceptionMsg) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}

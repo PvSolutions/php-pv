@@ -170,7 +170,7 @@ class Connection
 					fclose($fh) ;
 				}
 			}
-			catch(Exception $ex)
+			catch(\Exception $ex)
 			{
 				$this->SqlProfilerError = $ex->getMessage() ;
 			}

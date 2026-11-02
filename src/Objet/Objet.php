@@ -65,7 +65,7 @@ class Objet
 				$valeur = '.$nomClasse.'::$'.$nomPropriete.' ;
 			}') ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $valeur ;
@@ -80,7 +80,7 @@ class Objet
 				'.$nomClasse.'::$'.$nomPropriete.' = $valeur ;
 			}') ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $valeur ;

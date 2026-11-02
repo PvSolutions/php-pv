@@ -71,7 +71,7 @@ class Mysqli extends \Pv\DB\Native\Mysql
 				$res = 1 ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -98,7 +98,7 @@ class Mysqli extends \Pv\DB\Native\Mysql
 				$res = 1 ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -141,7 +141,7 @@ class Mysqli extends \Pv\DB\Native\Mysql
 				}
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetStoredProcConnectionException($ex->getMessage()) ;
 		}
@@ -158,7 +158,7 @@ class Mysqli extends \Pv\DB\Native\Mysql
 		{
 			$this->StoredProcQuery = mysqli_query($this->StoredProcConnection, $this->CallStoredProcSql($procName, $params)) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		if($this->StoredProcQuery == false)
@@ -201,7 +201,7 @@ class Mysqli extends \Pv\DB\Native\Mysql
 			}
 			$this->LaunchSqlProfiler($sql, ($res) ? "mysqli_object" : '', $exceptionMsg) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -218,7 +218,7 @@ class Mysqli extends \Pv\DB\Native\Mysql
 				$row = array_map(array(& $this, "DecodeRowValue"), $row) ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -237,7 +237,7 @@ class Mysqli extends \Pv\DB\Native\Mysql
 				}
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		$this->AutoFinalConnection() ;
@@ -256,7 +256,7 @@ class Mysqli extends \Pv\DB\Native\Mysql
 				$this->Connection = false ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $res ;

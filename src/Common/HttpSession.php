@@ -8,7 +8,7 @@ if(! function_exists('url_to_absolute'))
 }
 
 #[\AllowDynamicProperties]
-class \Pv\Common\HttpSession
+class HttpSession
 {
 	var $UseBuffer = true;
 	var $AutoSetContentType = true;
@@ -124,13 +124,13 @@ class \Pv\Common\HttpSession
 					finfo_close($fInfo) ;
 				}
 			}
-			catch(Exception $ex)
+			catch(\Exception $ex)
 			{
 			}
 		}
 		else
 		{
-			if(method_exists('\Pv\Misc::\', "mime_content_type"))
+			if(method_exists("mime_content_type"))
 			{
 				$mimeType = @\Pv\Misc::mime_content_type($filename) ;
 			}
@@ -193,7 +193,7 @@ class \Pv\Common\HttpSession
 			$this->RequestPort = (isset($this->RequestUrlParts["port"])) ? $this->RequestUrlParts["port"] : (($this->RequestUrlParts['scheme'] == 'https') ? 443 : 80) ;
 			$ok = 1 ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetRequestException($ex) ;
 			$ok = 0 ;
@@ -267,7 +267,7 @@ class \Pv\Common\HttpSession
 					parse_str($getData, $realGetData);
 					$getData = $realGetData;
 				}
-				catch(Exception $ex)
+				catch(\Exception $ex)
 				{
 				}
 			}
@@ -696,7 +696,7 @@ class \Pv\Common\HttpSession
 					$this->ResponseOutputSet = true;
 					$this->ResponseOutput = fopen($this->ResponseFileName, "w") ;
 				}
-				catch(Exception $ex)
+				catch(\Exception $ex)
 				{
 				}
 			}

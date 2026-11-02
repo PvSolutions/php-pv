@@ -157,7 +157,7 @@ class Oracle extends \Pv\DB\Connection\Connection
 				$res = 1 ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -190,7 +190,7 @@ class Oracle extends \Pv\DB\Connection\Connection
 				$this->SetConnectionExceptionFromOciError(oci_error($this->Connection)) ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $stmt ;
@@ -223,7 +223,7 @@ class Oracle extends \Pv\DB\Connection\Connection
 			}
 			$this->LaunchSqlProfiler($sql, strval($res), $exceptionMsg) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -284,7 +284,7 @@ class Oracle extends \Pv\DB\Connection\Connection
 				$row = array_map(array(& $this, "DecodeRowValue"), $row) ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -303,7 +303,7 @@ class Oracle extends \Pv\DB\Connection\Connection
 				}
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		$this->AutoFinalConnection() ;
@@ -437,7 +437,7 @@ class Oracle extends \Pv\DB\Connection\Connection
 				$this->SetConnectionExceptionFromOciError(oci_error($this->Connection)) ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $stmt ;
@@ -470,7 +470,7 @@ class Oracle extends \Pv\DB\Connection\Connection
 			}
 			$this->LaunchSqlProfiler($sql, strval($res), $exceptionMsg) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -545,7 +545,7 @@ on t1.COLUMN_NAME = t2.COLUMN_NAME' ;
 				$this->Connection = false ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $res ;

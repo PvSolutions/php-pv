@@ -71,7 +71,7 @@ class Odbc extends \Pv\DB\Connection\Connection
 				$res = 1 ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -93,7 +93,7 @@ class Odbc extends \Pv\DB\Connection\Connection
 			$stmtSql =  $this->ReplaceParamsToSql($sql, $realParamNames, "?") ;
 			$stmt = odbc_prepare($this->Connection, $stmtSql) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $stmt ;
@@ -121,7 +121,7 @@ class Odbc extends \Pv\DB\Connection\Connection
 			}
 			$this->LaunchSqlProfiler($sql, ($res) ? "odbc_object" : '', $exceptionMsg) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -136,7 +136,7 @@ class Odbc extends \Pv\DB\Connection\Connection
 		{
 			$row = odbc_fetch_array($res) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -155,7 +155,7 @@ class Odbc extends \Pv\DB\Connection\Connection
 				}
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		$this->AutoFinalConnection() ;
@@ -174,7 +174,7 @@ class Odbc extends \Pv\DB\Connection\Connection
 				$this->Connection = false ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $res ;

@@ -27,7 +27,7 @@ class Auth
 	}
 	protected function Open()
 	{
-		try { $this->Connection = ldap_connect($this->Host, $this->Port) ; } catch(Exception $ex) { $this->ConnectionError = $ex->getMessage() ; }
+		try { $this->Connection = ldap_connect($this->Host, $this->Port) ; } catch(\Exception $ex) { $this->ConnectionError = $ex->getMessage() ; }
 		if($this->Connection == false)
 		{
 			$this->SetError(-2, 'Impossible de se connecter au serveur ldap '.$this->Host.':'.$this->Port) ;

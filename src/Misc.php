@@ -702,7 +702,7 @@ class Misc
 				$result = $data ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 		}
 		return $result ;

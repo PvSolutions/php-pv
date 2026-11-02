@@ -68,7 +68,7 @@ class ProcessManager
 		{
 			$handle = @popen($cmd, $mode) ;
 		}
-		catch(Exception $ex)
+		catch(\Exception $ex)
 		{
 			$this->LastException = $ex->getMessage() ;
 		}
@@ -146,7 +146,7 @@ class ProcessManager
 	function __construct()
 	{
 	}
-	function \Pv\Common\ProcessManager\ProcessManager()
+	function ProcessManager()
 	{
 		$this->__construct() ;
 	}
