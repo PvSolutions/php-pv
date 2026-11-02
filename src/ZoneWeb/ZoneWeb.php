@@ -17,7 +17,7 @@ class ZoneWeb extends \Pv\IHM\Zone
 	public $DocumentWebSelect ;
 	public $ActiverRoutes = false ;
 	public $CorrigerCheminsRoute = true ;
-	public $PreparerComposants = true ;
+	public $PreparerComposants = false ;
 	public $ArgsRouteAppelee = array() ;
 	public $DefinitionTypeDocument ;
 	public $CheminFavicon ;
