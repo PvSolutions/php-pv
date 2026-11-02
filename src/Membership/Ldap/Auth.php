@@ -2,7 +2,6 @@
 
 namespace Pv\Membership\Ldap ;
 
-#[\AllowDynamicProperties]
 class Auth
 {
 	public $Host = "" ;
@@ -10,6 +9,7 @@ class Auth
 	protected $Connection = false ;
 	protected $ErrorMessage = "" ;
 	protected $ErrorNo = "" ;
+	protected $ConnectionError = "" ;
 	public $ProtocolV1Enabled = 1 ;
 	public $ProtocolV2Enabled = 1 ;
 	protected function ClearError()
@@ -18,7 +18,7 @@ class Auth
 	}
 	protected function SetError($errorNo, $errorMessage)
 	{
-		$this->ErrorCode = $errorCode ;
+		$this->ErrorNo = $errorNo ;
 		$this->ErrorMessage = $errorMessage ;
 	}
 	protected function SetConnectionError()

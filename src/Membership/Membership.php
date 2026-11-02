@@ -2,9 +2,9 @@
 
 namespace Pv\Membership ;
 
-#[\AllowDynamicProperties]
 class Membership extends \Pv\Membership\Object\Item
 {
+	public $IdMemberNotFoundValue = -1 ;
 	public $ParentArea = null ;
 	public $MemberLogged = null ;
 	public $MemberClassName = '\Pv\Membership\Entity\Member' ;

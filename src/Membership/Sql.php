@@ -2,7 +2,6 @@
 
 namespace Pv\Membership ;
 
-#[\AllowDynamicProperties]
 class Sql extends \Pv\Membership\Membership
 {
 	public $Database ;
@@ -23,7 +22,7 @@ class Sql extends \Pv\Membership\Membership
 	public $LoginMemberAlias = "" ;
 	public $LoginMemberLabel = "Login" ;
 	public $PasswordMemberColumn = "password_member" ;
-	public $PasswordMemberExpr = "PASSWORD" ;
+	public $PasswordMemberExpr = "CONCAT('*', UPPER(SHA1(UNHEX(SHA1(<self>)))))" ;
 	public $PasswordMemberAlias = "" ;
 	public $PasswordMemberLabel = "Mot de passe" ;
 	public $EmailMemberColumn = "email" ;
@@ -601,7 +600,7 @@ class Sql extends \Pv\Membership\Membership
 			return 0 ;
 		}
 		$this->LdapConn = ldap_connect($adServerRow[$this->HostADServerColumn], $adServerRow[$this->PortADServerColumn]) ;
-		if(! is_resource($this->LdapConn))
+		if($this->LdapConn == false)
 		{
 			$this->LastValidateError = \Pv\Membership\Sql::VALIDATE_ERROR_AD_SERVER_CONNECT_ERROR ;
 			return 0 ;
@@ -772,11 +771,11 @@ class Sql extends \Pv\Membership\Membership
 		{
 			if(stripos($this->PasswordMemberExpr, '<self>') !== false)
 			{
-				$memberRow[$this->Database->ExprKeyName][$this->PasswordMemberColumn] = str_ireplace('<self>', $this->ExprParamPattern, $this->PasswordMemberExpr) ;
+				$memberRow[$this->Database->ExprKeyName][$this->PasswordMemberColumn] = str_ireplace('<self>', $this->Database->ExprParamPattern, $this->PasswordMemberExpr) ;
 			}
 			else
 			{
-				$memberRow[$this->Database->ExprKeyName][$this->PasswordMemberColumn] = $this->PasswordMemberExpr.'('.$this->ExprParamPattern.')' ;
+				$memberRow[$this->Database->ExprKeyName][$this->PasswordMemberColumn] = $this->PasswordMemberExpr.'('.$this->Database->ExprParamPattern.')' ;
 			}
 		}
 		$ok = $this->Database->InsertRow(
@@ -791,11 +790,11 @@ class Sql extends \Pv\Membership\Membership
 		{
 			if(stripos($this->PasswordMemberExpr, '<self>') !== false)
 			{
-				$memberRow[$this->Database->ExprKeyName][$this->PasswordMemberColumn] = str_ireplace('<self>', $this->ExprParamPattern, $this->PasswordMemberExpr) ;
+				$memberRow[$this->Database->ExprKeyName][$this->PasswordMemberColumn] = str_ireplace('<self>', $this->Database->ExprParamPattern, $this->PasswordMemberExpr) ;
 			}
 			else
 			{
-				$memberRow[$this->Database->ExprKeyName][$this->PasswordMemberColumn] = $this->PasswordMemberExpr.'('.$this->ExprParamPattern.')' ;
+				$memberRow[$this->Database->ExprKeyName][$this->PasswordMemberColumn] = $this->PasswordMemberExpr.'('.$this->Database->ExprParamPattern.')' ;
 			}
 		}
 		$ok = $this->Database->UpdateRow(

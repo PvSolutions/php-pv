@@ -2,9 +2,11 @@
 
 namespace Pv\Membership\Entity ;
 
-#[\AllowDynamicProperties]
 class Profile extends Row
 {
+	public $Id = '' ;
+	public $Title = '' ;
+	public $Name = '' ;
 	public $Privileges = array() ;
 	protected $ImportRowIndex = -1 ;
 	public function ImportConfigFromRows($rows)
