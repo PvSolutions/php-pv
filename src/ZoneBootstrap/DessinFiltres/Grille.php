@@ -49,7 +49,7 @@ class Grille extends \Pv\ZoneWeb\DessinFiltres\Html
 		}
 		return $val ;
 	}
-	protected function RenduFiltre(& $filtre, & $composant)
+	public function RenduFiltre(& $filtre, & $composant)
 	{
 		$ctn = '' ;
 		if($composant->Editable)
