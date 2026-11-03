@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ArborescenceDonnees ;
 
-#[\AllowDynamicProperties]
 class DefCol extends \Pv\ZoneWeb\ArborescenceDonnees\DefNoeud
 {
 	public $IntegrAutoValActuelle = 1 ;
@@ -14,7 +13,7 @@ class DefCol extends \Pv\ZoneWeb\ArborescenceDonnees\DefNoeud
 		$ctn = '' ;
 		$ctn .= '<td' ;
 		if($this->Largeur != '')
-			$ctn .= ' width="'.$this->LargeurElement.'"' ;
+			$ctn .= ' width="'.$this->Largeur.'"' ;
 		if($this->AlignElement != '')
 			$ctn .= ' align="'.$this->AlignElement.'"' ;
 		if($this->AlignVElement != '')
