@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneBootstrap\TableauDonnees ;
 
-#[\AllowDynamicProperties]
 class GrilleDonnees extends \Pv\ZoneWeb\TableauDonnees\GrilleDonnees
 {
 	public $ClasseCSSRangee = "table-striped" ;

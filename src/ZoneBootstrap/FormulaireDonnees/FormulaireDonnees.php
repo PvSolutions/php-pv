@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneBootstrap\FormulaireDonnees ;
 
-#[\AllowDynamicProperties]
 class FormulaireDonnees extends \Pv\ZoneWeb\FormulaireDonnees\FormulaireDonnees
 {
 	public $UtiliserLargeur = 0 ;

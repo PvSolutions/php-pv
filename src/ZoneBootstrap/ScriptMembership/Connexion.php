@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneBootstrap\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class Connexion extends \Pv\ZoneWeb\ScriptMembership\Connexion
 {
 	public $MessageRecouvreMP = '<br><p>Mot de passe oubli&eacute; ? <a href="${url}">Cliquez ici</a> pour le r&eacute;cup&eacute;rer</p>' ;

@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneBootstrap ;
 
-#[\AllowDynamicProperties]
 class ZoneBootstrap extends \Pv\ZoneWeb\ZoneWeb
 {
 	public $LangueDocument = "en" ;

@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneBootstrap\TableauDonnees ;
 
-#[\AllowDynamicProperties]
 class TableauDonnees extends \Pv\ZoneWeb\TableauDonnees\TableauDonnees
 {
 	public $SautLigneSansCommande = 0 ;

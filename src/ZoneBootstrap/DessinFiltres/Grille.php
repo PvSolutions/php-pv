@@ -2,8 +2,7 @@
 
 namespace Pv\ZoneBootstrap\DessinFiltres ;
 
-#[\AllowDynamicProperties]
-class DessinFiltres extends \Pv\ZoneWeb\DessinFiltres\Html
+class Grille extends \Pv\ZoneWeb\DessinFiltres\Html
 {
 	public $ClassesBsEditeur = array(
 	"form-control" => array(
@@ -79,7 +78,7 @@ class DessinFiltres extends \Pv\ZoneWeb\DessinFiltres\Html
 	}
 	public function Execute(& $script, & $composant, $parametres)
 	{
-		if($this->EditeurSurligne == 1 && $this->InclureLibelle == 1)
+		if($this->EditeurSurligne == 1 && $this->InclureRenduLibelle == 1)
 		{
 			return $this->RenduEditeursSurligne($script, $composant, $parametres) ;
 		}
