@@ -2,7 +2,6 @@
 
 namespace Pv\Common\GD ;
 
-#[\AllowDynamicProperties]
 class Captcha extends Layer
 {
 	public $CharCount = 6 ;
@@ -11,7 +10,7 @@ class Captcha extends Layer
 	public $MinFontSize = 24 ;
 	public $MaxFontSize = 30 ;
 	static $InstanceCount = 0 ;
-	static $CaseInsensitive = 1 ;
+	public $CaseInsensitive = 1 ;
 	public $SessionName = "CaptchaText" ;
 	public function Init()
 	{

@@ -7,7 +7,6 @@ if(! function_exists('url_to_absolute'))
 	include dirname(__FILE__)."/url_to_absolute/url_to_absolute.php" ;
 }
 
-#[\AllowDynamicProperties]
 class HttpSession
 {
 	var $UseBuffer = true;

@@ -2,7 +2,6 @@
 
 namespace Pv\Common\GD ;
 
-#[\AllowDynamicProperties]
 class Image extends Control
 {
 	public $_Handle ;
@@ -42,9 +41,8 @@ class Image extends Control
 	}
 	public function OpenHandleFromFile($FilePath)
 	{
-		global $\Pv\Common\GD\Manipulator ;
 		$this->_FilePath = $FilePath ;
-		$this->_Handle = $\Pv\Common\GD\Manipulator->LoadHandleFromFile($this->_FilePath) ;
+		$this->_Handle = (new \Pv\Common\GD\Manipulator())->LoadHandleFromFile($this->_FilePath) ;
 		$this->_Width = 0 ;
 		$this->_Height = 0 ;
 		$this->SetPropertiesFromHandle() ;
@@ -53,7 +51,7 @@ class Image extends Control
 	{
 		if($this->_Handle)
 		{
-			$Dims = $GLOBALS['\Pv\Common\GD\Manipulator']->getDimensionsFromFile($this->_FilePath) ;
+			$Dims = (new \Pv\Common\GD\Manipulator())->getDimensions($this->_Handle) ;
 			$this->_Width = $Dims[0] ;
 			$this->_Height = $Dims[1] ;
 		}
@@ -64,7 +62,7 @@ class Image extends Control
 		{
 			$FilePath = $this->_FilePath ;
 		}
-		$GLOBALS['\Pv\Common\GD\Manipulator']->SaveHandleToFile($this->_Handle, $FilePath) ;
+		(new \Pv\Common\GD\Manipulator())->SaveHandleToFile($this->_Handle, $FilePath) ;
 	}
 	public function CloseHandle()
 	{
@@ -97,7 +95,7 @@ class Image extends Control
 			$format = "jpeg" ;
 		}
 		header("Content-type:image/$format") ;
-		$GLOBALS['\Pv\Common\GD\Manipulator']->CallOutputSub($this->_Handle, $format) ;
+		(new \Pv\Common\GD\Manipulator())->CallOutputSub($this->_Handle, $format) ;
 	}
 	public function getWidth()
 	{
@@ -113,7 +111,7 @@ class Image extends Control
 		{
 			return ;
 		}
-		$this->_Handle = $GLOBALS['\Pv\Common\GD\Manipulator']->Rescale($this->_Handle, $Scale) ;
+		$this->_Handle = (new \Pv\Common\GD\Manipulator())->Rescale($this->_Handle, $Scale) ;
 		$this->SetPropertiesFromHandle() ;
 	}
 	public function Resize($Width, $Height)
@@ -122,24 +120,24 @@ class Image extends Control
 		{
 			return ;
 		}
-		$this->_Handle = $GLOBALS['\Pv\Common\GD\Manipulator']->Resize($this->_Handle, $Width, $Height) ;
+		$this->_Handle = (new \Pv\Common\GD\Manipulator())->Resize($this->_Handle, $Width, $Height) ;
 		$this->SetPropertiesFromHandle() ;
 	}
 	public function Adjust($Width, $Height)
 	{
-		list($NewWidth, $NewHeight) = $GLOBALS["\Pv\Common\GD\Manipulator"]->getAdjustedDimensions($this->_Handle, $Width, $Height) ;
+		list($NewWidth, $NewHeight) = (new \Pv\Common\GD\Manipulator())->getAdjustedDimensions($this->_Handle, $Width, $Height) ;
 		if(! $NewWidth or ! $NewHeight)
 		{
 			return ;
 		}
-		$this->_Handle = $GLOBALS["\Pv\Common\GD\Manipulator"]->Resize($this->_Handle, $NewWidth, $NewHeight) ;
+		$this->_Handle = (new \Pv\Common\GD\Manipulator())->Resize($this->_Handle, $NewWidth, $NewHeight) ;
 		$this->SetPropertiesFromHandle() ;
 	}
 	public function Wrap($Width, $Height, $BgColor=array(255, 255, 255))
 	{
 		if(! $this->_Handle)
 			return ;
-		list($NewWidth, $NewHeight) = $GLOBALS["\Pv\Common\GD\Manipulator"]->getAdjustedDimensions($this->_Handle, $Width, $Height) ;
+		list($NewWidth, $NewHeight) = (new \Pv\Common\GD\Manipulator())->getAdjustedDimensions($this->_Handle, $Width, $Height) ;
 		$Left = 0 ;
 		$Top = 0 ;
 		if($NewWidth < $Width)
@@ -150,7 +148,7 @@ class Image extends Control
 		{
 			$Top = \Pv\Misc::bcdiv($Height - $NewHeight, 2) ;
 		}
-		$this->_Handle = $GLOBALS["\Pv\Common\GD\Manipulator"]->Crop($this->_Handle, $Left, $Top, $Width, $Height, $BgColor) ;
+		$this->_Handle = (new \Pv\Common\GD\Manipulator())->Crop($this->_Handle, $Left, $Top, $Width, $Height, $BgColor) ;
 		$this->SetPropertiesFromHandle() ;
 	}
 	public function TextOut($string, $x=0, $y=0, $BgColor=array(0, 0, 0), $font_index=8)
@@ -160,25 +158,25 @@ class Image extends Control
 	}
 	public function PasteImageFromPath($image_path, $x=0, $y=0)
 	{
-		global $\Pv\Common\GD\Manipulator ;
-		$Handle = $\Pv\Common\GD\Manipulator->LoadHandleFromFile($image_path) ;
+		$gdManip = new \Pv\Common\GD\Manipulator() ;
+		$Handle = $gdManip->LoadHandleFromFile($image_path) ;
 		if(! $Handle)
 		{
 			return ;
 		}
-		list($w, $h) = $\Pv\Common\GD\Manipulator->getDimensions($Handle) ;
+		list($w, $h) = $gdManip->getDimensions($Handle) ;
 		imagecopymerge($this->_Handle, $Handle, $x, $y, 0, 0, $w, $h, 100) ;
 		imagedestroy($Handle) ;
 	}
 	public function ApplyPatternFromPath($image_path)
 	{
-		global $\Pv\Common\GD\Manipulator ;
-		$Handle = $\Pv\Common\GD\Manipulator->LoadHandleFromFile($image_path) ;
+		$gdManip = new \Pv\Common\GD\Manipulator() ;
+		$Handle = $gdManip->LoadHandleFromFile($image_path) ;
 		if(! $Handle)
 		{
 			return ;
 		}
-		list($w, $h) = $\Pv\Common\GD\Manipulator->getDimensions($Handle) ;
+		list($w, $h) = $gdManip->getDimensions($Handle) ;
 		for($i=0; $i < $this->getWidth(); $i += $w)
 		{
 			for($j=0; $j < $this->getHeight(); $j += $h)

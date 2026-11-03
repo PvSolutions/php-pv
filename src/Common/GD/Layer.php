@@ -2,9 +2,9 @@
 
 namespace Pv\Common\GD ;
 
-#[\AllowDynamicProperties]
 class Layer extends Image
 {
+	public $_Parent ;
 	public static function & CreateLayer(& $Parent)
 	{
 		$layer = new Layer(uniqid()) ;

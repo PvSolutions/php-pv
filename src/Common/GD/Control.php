@@ -2,7 +2,6 @@
 
 namespace Pv\Common\GD ;
 
-#[\AllowDynamicProperties]
 class Control
 {
 	public $Name ;

@@ -2,13 +2,12 @@
 
 namespace Pv\Common\GD ;
 
-#[\AllowDynamicProperties]
 class Background extends Control
 {
 	public $Color ;
 	public $_ColorHandle ;
 	public $_Parent ;
-	function & Create(& $Parent)
+	public static function & Create(& $Parent)
 	{
 		$bg = new Background(uniqid()) ;
 		$bg->_Parent = & $Parent ;
