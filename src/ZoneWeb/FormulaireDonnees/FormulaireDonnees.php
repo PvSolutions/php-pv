@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FormulaireDonnees ;
 
-#[\AllowDynamicProperties]
 class FormulaireDonnees extends \Pv\ZoneWeb\ComposantRendu\Parametrable
 {
 	public $TypeComposant = "FormulaireDonneesHTML" ;
@@ -15,7 +14,11 @@ class FormulaireDonnees extends \Pv\ZoneWeb\ComposantRendu\Parametrable
 	public $FiltresSelectionObligatoires = true ;
 	public $FiltresGlobauxSelection = array() ;
 	public $FiltresLigneSelection = array() ;
+	public $FiltresSelection = array() ;
 	public $FiltresEdition = array() ;
+	public $ParamsScriptExecutionSucces = array() ;
+	public $TotalElements = 0 ;
+	public $MessageExecution = "" ;
 	public $Commandes = array() ;
 	public $ElementsEnCours = array() ;
 	public $ElementEnCours = array() ;
