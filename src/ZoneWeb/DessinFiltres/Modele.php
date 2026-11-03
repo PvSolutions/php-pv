@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\DessinFiltres ;
 
-#[\AllowDynamicProperties]
 class Modele extends \Pv\ZoneWeb\DessinFiltres\Html
 {
 	public $ContenuModele ;
@@ -52,9 +51,4 @@ class Modele extends \Pv\ZoneWeb\DessinFiltres\Html
 		$params[$filtre->NomParametreLie.".ValAttrHtml"] = htmlspecialchars($params[$filtre->NomParametreLie.".Valeur"]) ;
 		return $params ;
 	}
-}
-
-#[\AllowDynamicProperties]
-class Modele extends \Pv\ZoneWeb\DessinFiltres\Modele
-{
 }
