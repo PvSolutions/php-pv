@@ -2,9 +2,9 @@
 
 namespace Pv\DB\SqlDef\Column ;
 
-#[\AllowDynamicProperties]
 class Mysql extends \Pv\DB\SqlDef\Column\Column
 {
+	public $Extra = "" ;
 	public function ImportConfigFromRow($row)
 	{
 		parent::ImportConfigFromRow($row) ;

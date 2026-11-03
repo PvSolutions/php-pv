@@ -2,7 +2,6 @@
 
 namespace Pv\DB\Native ;
 
-#[\AllowDynamicProperties]
 class SqlServer extends \Pv\DB\Connection\Connection
 {
 	var $VendorName = "SQLSERVER" ;

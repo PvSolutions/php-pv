@@ -2,9 +2,9 @@
 
 namespace Pv\DB\Native ;
 
-#[\AllowDynamicProperties]
 class Mysql extends \Pv\DB\Connection\Connection
 {
+	protected $StoredProcQuery = false ;
 /**
 * Nom de la marque de la base de donnees supportee (MYSQL)
 * @var string $VendorName
