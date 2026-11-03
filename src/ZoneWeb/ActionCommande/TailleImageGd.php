@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ActionCommande ;
 
-#[\AllowDynamicProperties]
 class TailleImageGd extends \Pv\ZoneWeb\ActionCommande\ActionCommande
 {
 	public $DieSiNonDispo = 0 ;
@@ -72,7 +71,7 @@ class TailleImageGd extends \Pv\ZoneWeb\ActionCommande\ActionCommande
 		}
 		$pathInfo = pathinfo($cheminImage) ;
 		$cheminTemp = $pathInfo["dirname"]. DIRECTORY_SEPARATOR ."~".$pathInfo["basename"] ;
-		$GLOBALS['\Pv\Common\GD\Manipulator']->CopyAdjustedFile($cheminImage, $cheminTemp, $tailleFlt->LargeurMax, $tailleFlt->HauteurMax) ;
+		(new \Pv\Common\GD\Manipulator())->CopyAdjustedFile($cheminImage, $cheminTemp, $tailleFlt->LargeurMax, $tailleFlt->HauteurMax) ;
 		if(file_exists($cheminTemp))
 		{
 			rename($cheminTemp, $cheminImage) ;
