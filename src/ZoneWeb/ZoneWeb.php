@@ -210,7 +210,20 @@ class ZoneWeb extends \Pv\IHM\Zone
 		{
 			return $url ;
 		}
-		$url = ((isset($_SERVER["HTTPS"])) ? 'https' : 'http').'://'.$_SERVER["SERVER_NAME"].(($_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443') ? ':'.$_SERVER["SERVER_PORT"] : '').'/'.$this->CheminFichierRelatif ;
+		$https = false ;
+		if(isset($_SERVER["HTTPS"]))
+		{
+			$https = true ;
+		}
+		elseif(\Pv\Misc::get_env("UPGRADE_INSECURE_REQUESTS") == 1)
+		{
+			$headers = apache_request_headers() ;
+			if((isset($headers["Upgrade-Insecure-Requests"]) && $headers["Upgrade-Insecure-Requests"] == 1) || (isset($headers["upgrade-insecure-requests"]) && $headers["upgrade-insecure-requests"] == 1))
+			{
+				$https = true ;
+			}
+		}
+		$url = (($https) ? 'https' : 'http').'://'.$_SERVER["SERVER_NAME"].(($_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443') ? ':'.$_SERVER["SERVER_PORT"] : '').'/'.$this->CheminFichierRelatif ;
 		return $url ;
 	}
 	public function ObtientUrlParam($params=array())

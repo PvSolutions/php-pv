@@ -250,20 +250,56 @@ page: params.page
 	protected function CtnJSDeclInst()
 	{
 		$ctn = 'jQuery("#'.$this->IDInstanceCalc.'").select2(cfgInst'.$this->IDInstanceCalc.') ;' ;
-		if($this->Valeur != null && ! is_array($this->Valeur) && strpos($this->Valeur, ";") === false)
+		$idDefaut = null ;
+		$texteDefaut = null ;
+		$extraDefaut = array() ;
+		if($this->InclureElementHorsLigne == true)
+		{
+			$idDefaut = $this->ValeurElementHorsLigne ;
+			$texteDefaut = $this->LibelleElementHorsLigne ;
+			foreach($this->NomsColonneExtra as $i => $nomCol)
+			{
+				$extraDefaut[$nomCol] = "" ;
+			}
+		}
+		elseif($this->Valeur != null && ! is_array($this->Valeur) && strpos($this->Valeur, ";") === false)
 		{
 			$valeurSelect = $this->Valeur ;
 			$lignes = $this->FournisseurDonnees->RechExacteElements($this->FiltresSelection, $this->NomColonneValeur, $valeurSelect) ;
 			// print_r($this->FournisseurDonnees) ;
 			if(is_array($lignes) && count($lignes))
 			{
-				$ctn .= PHP_EOL .'var noeudSelect2 = jQuery("#'.$this->IDInstanceCalc.'") ;
-var dataDefaut = { id : '.svc_json_encode($lignes[0][$this->NomColonneValeur]).', text : '.svc_json_encode($lignes[0][$this->NomColonneLibelle]) ;
+				$idDefaut = $lignes[0][$this->NomColonneValeur] ;
+				$texteDefaut = $lignes[0][$this->NomColonneLibelle] ;
 				foreach($this->NomsColonneExtra as $i => $nomCol)
 				{
-					$ctn .= ', '.$nomCol.' : '.svc_json_encode($lignes[0][$nomCol]) ;
+					$extraDefaut[$nomCol] = $lignes[0][$nomCol] ;
 				}
-				$ctn .= '} ;
+			}
+		}
+		else
+		{
+			$lignes = $this->FournisseurDonnees->RangeeElements(array(), $this->FiltresSelection) ;
+			// print_r($this->FournisseurDonnees) ;
+			if(is_array($lignes) && count($lignes))
+			{
+				$idDefaut = $lignes[0][$this->NomColonneValeur] ;
+				$texteDefaut = $lignes[0][$this->NomColonneLibelle] ;
+				foreach($this->NomsColonneExtra as $i => $nomCol)
+				{
+					$extraDefaut[$nomCol] = $lignes[0][$nomCol] ;
+				}
+			}
+		}
+		if($idDefaut !== null)
+		{
+			$ctn .= PHP_EOL .'var noeudSelect2 = jQuery("#'.$this->IDInstanceCalc.'") ;
+var dataDefaut = { id : '.svc_json_encode($idDefaut).', text : '.svc_json_encode($texteDefaut) ;
+			foreach($extraDefaut as $nomCol => $val)
+			{
+				$ctn .= ', '.$nomCol.' : '.svc_json_encode($val) ;
+			}
+			$ctn .= '} ;
 var option = new Option(dataDefaut.text, dataDefaut.id, true, true);
 noeudSelect2.append(option) ;
 noeudSelect2.trigger({
@@ -272,15 +308,26 @@ params: {
 data: dataDefaut
 }
 });' ;
-			}
 		}
 		return $ctn ;
 	}
 	protected function CtnJSCfgInst()
 	{
+		$idVide = -1 ;
+		$texteVide = "Contenu vide" ;
+		if($this->InclureElementHorsLigne == true)
+		{
+			$idVide = $this->ValeurElementHorsLigne ;
+			$texteVide = $this->LibelleElementHorsLigne ;
+		}
+		$resultDefCtn = 'id : '.svc_json_encode($idVide).', text : '.svc_json_encode($texteVide) ;
+		foreach($this->NomsColonneExtra as $i => $nomCol)
+		{
+			$resultDefCtn .= ', '.$nomCol.' : '.svc_json_encode("") ;
+		}
 		$ctnFonctProcRes = 'params.page = params.page || 1;
 if(data == null || data == undefined) {
-return { results : [{ id : -1, text : "Contenu vide"}] }
+return { results : [{'.$resultDefCtn.'}] }
 }
 return {
 results: jQuery.map(data.items, function (item) {

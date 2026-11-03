@@ -117,7 +117,13 @@ class Connection
 	var $CharacterEncodingFixed = 0 ;
 	
 	var $CharacterEncoding = "utf-8" ;
-	
+
+	var $EnableRetry = false ;
+
+	var $RetryConnectionCount = 3 ;
+
+	var $RetryQueryCount = 3 ;
+
 	public function __destruct()
 	{
 		if(! $this->AutoCloseConnection && $this->Connection != false)
@@ -297,6 +303,14 @@ class Connection
 			$i++ ;
 		}
 		return $params ;
+	}
+	public function MustRetryConnection($errorMsg)
+	{
+		return false ;
+	}
+	public function MustRetryQuery($errorMsg)
+	{
+		return false ;
 	}
 	public function ExtractExprFromParams($params, $separator=",")
 	{

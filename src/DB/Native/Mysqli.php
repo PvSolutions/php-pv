@@ -44,12 +44,23 @@ class Mysqli extends \Pv\DB\Native\Mysql
 	function OpenCnx()
 	{
 		$this->ClearConnectionException() ;
+		$retryCount = 0 ;
+		$cnx = false ;
+		do {
+			$cnx = $this->ConnectCnx() ;
+			$retryCount ++ ;
+		}
+		while(! $cnx && $this->EnableRetry && $retryCount <= $this->RetryConnectionCount && $this->MustRetryConnection($this->ConnectionException)) ;
 		$OK = 0 ;
-		if($this->ConnectCnx())
+		if($cnx)
 		{
 			$OK = $this->SelectDBCnx() ;
 		}
 		return $OK ;
+	}
+	public function MustRetryConnection($errorMsg)
+	{
+		return (stripos($errorMsg, "SQLSTATE[HY000] [2002]") !== false) ? 1 : 0 ;
 	}
 	function ConnectCnx()
 	{

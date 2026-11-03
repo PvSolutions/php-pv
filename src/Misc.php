@@ -1141,13 +1141,43 @@ class Misc
 		return $result ;
 	}
 	
+	public static function get_env($name, $defaultValue=null)
+	{
+		if($name == "")
+		{
+			return $defaultValue ;
+		}
+		if(isset($_ENV[$name]))
+		{
+			return $_ENV[$name] ;
+		}
+		$envVal = getenv($name) ;
+		if($envVal !== false)
+		{
+			return $envVal ;
+		}
+		return $defaultValue ;
+	}
 	public static function get_current_url()
 	{
 		if(! isset($_SERVER["SERVER_NAME"]))
 		{
 			return "" ;
 		}
-		$protocol = (isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] != "") ? "https" : "http" ;
+		$https = false ;
+		if(isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] != "")
+		{
+			$https = true ;
+		}
+		elseif(\Pv\Misc::get_env("UPGRADE_INSECURE_REQUESTS") == 1)
+		{
+			$headers = apache_request_headers() ;
+			if((isset($headers["Upgrade-Insecure-Requests"]) && $headers["Upgrade-Insecure-Requests"] == 1) || (isset($headers["upgrade-insecure-requests"]) && $headers["upgrade-insecure-requests"] == 1))
+			{
+				$https = true ;
+			}
+		}
+		$protocol = ($https) ? "https" : "http" ;
 		$url = $protocol."://".$_SERVER['SERVER_NAME'] ;
 		if($_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443')
 		{

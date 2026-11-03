@@ -23,7 +23,22 @@ class Mysql extends \Pv\DB\Native\Mysql
 	function OpenCnx()
 	{
 		$this->ClearConnectionException() ;
-		return $this->ConnectCnx() ;
+		$retryCount = 0 ;
+		$cnx = false ;
+		do {
+			$cnx = $this->ConnectCnx() ;
+			$retryCount ++ ;
+		}
+		while(! $cnx && $this->EnableRetry && $retryCount <= $this->RetryConnectionCount && $this->MustRetryConnection($this->ConnectionException)) ;
+		return $cnx ;
+	}
+	public function MustRetryConnection($errorMsg)
+	{
+		return (stripos($errorMsg, "SQLSTATE[HY000] [2002]") !== false) ? 1 : 0 ;
+	}
+	public function MustRetryQuery($errorMsg)
+	{
+		return false ;
 	}
 	function ExtractConnectionString()
 	{

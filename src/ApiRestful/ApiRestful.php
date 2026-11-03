@@ -83,6 +83,7 @@ class ApiRestful extends \Pv\IHM\IHM
 	public $RouteInscription = null ;
 	public $RouteRecouvreMP = null ;
 	public $PrivilegesPassePartout = array() ;
+	public $MethodesCheminTrouve = array() ;
 	public function CreeBDPrinc()
 	{
 		return $this->ApplicationParent->CreeBDPrinc() ;
@@ -196,14 +197,26 @@ class ApiRestful extends \Pv\IHM\IHM
 		{
 			$cheminRacineApi = substr($cheminRacineApi, 0, strlen($cheminRacineApi) - 1) ;
 		}
+		// Méthodes HTTP des routes dont le chemin correspond mais pas la méthode (réponse 405)
+		$this->MethodesCheminTrouve = array() ;
+		$racineRegex = preg_quote($cheminRacineApi, '/') ;
 		foreach($this->Routes as $nom => $route)
 		{
 			preg_match_all("/\{([a-zA-Z0-9\_]+)\}/", $route->CheminRouteApi, $nomsArgsRoute) ;
-			$cheminRegexRoute = preg_quote($cheminRacineApi, '/')
+			$cheminRegexRoute = $racineRegex
 				.preg_replace("/\\\\{[a-zA-Z0-9\_]+\\\\}/", '([^\/]+)', preg_quote($route->CheminRouteApi, '/')) ;
 			// echo $nom." : ".$cheminRegexRoute." !== ".$this->ValeurParamRoute."<br>\n" ;
 			// exit ;
-			if(preg_match('/^'.$cheminRegexRoute.'$/', $this->ValeurParamRoute, $valeursArgsRoute) && ($route->MethodeHttp == '' || $route->MethodeHttp == $this->Requete->Methode) && $route->ApprouveAppel($this))
+			if(! preg_match('/^'.$cheminRegexRoute.'$/', $this->ValeurParamRoute, $valeursArgsRoute))
+			{
+				continue ;
+			}
+			if($route->MethodeHttp != '' && $route->MethodeHttp != $this->Requete->Methode)
+			{
+				$this->MethodesCheminTrouve[$route->MethodeHttp] = $route->MethodeHttp ;
+				continue ;
+			}
+			if($route->ApprouveAppel($this))
 			{
 				$this->NomRouteAppelee = $nom ;
 				if(count($nomsArgsRoute[1]) > 0)
@@ -213,6 +226,8 @@ class ApiRestful extends \Pv\IHM\IHM
 						$this->ArgsRouteAppelee[trim($nomsArgsRoute[1][$i - 1])] = trim($valeursArgsRoute[$i]) ;
 					}
 				}
+				// La première route qui correspond l'emporte (l'ordre d'inscription fait foi)
+				break ;
 			}
 		}
 		if($this->NomRouteAppelee != '')
@@ -471,6 +486,11 @@ class ApiRestful extends \Pv\IHM\IHM
 				{
 					$this->Reponse->ConfirmeNonAutoris() ;
 				}
+			}
+			elseif(count($this->MethodesCheminTrouve) > 0)
+			{
+				// Le chemin existe, mais pas pour cette méthode HTTP
+				$this->Reponse->ConfirmeMethodeNonAutorisee(array_values($this->MethodesCheminTrouve)) ;
 			}
 			else
 			{

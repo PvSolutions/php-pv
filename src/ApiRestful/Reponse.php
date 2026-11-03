@@ -121,11 +121,22 @@ class Reponse extends MessageHttp
 	{
 		$this->DefinitEnteteStatusCode(404, $message) ;
 	}
+	public function ConfirmeMethodeNonAutorisee($methodesAutorisees=array(), $message='')
+	{
+		if(count($methodesAutorisees) > 0)
+		{
+			$this->Entetes["Allow"] = join(", ", $methodesAutorisees) ;
+		}
+		$this->DefinitEnteteStatusCode(405, ($message != '') ? $message : 'Methode HTTP non autorisee pour cette route.') ;
+	}
 	protected function CalculeEntetesSpec(& $api)
 	{
 		$this->Entetes["Access-Control-Allow-Origin"] = $api->OriginesAutorisees ;
 		$this->Entetes["Content-Type"] = $this->EnteteContentType ;
-		$this->Entetes["Cache-Control"] = "no-cache, must-revalidate" ;
+		if(! isset($this->Entetes["Cache-Control"]))
+		{
+			$this->Entetes["Cache-Control"] = "no-cache, must-revalidate" ;
+		}
 		$this->Entetes["Expires"] = "Sat, 01 Jul 1970 00:00:00 GMT" ;
 	}
 	protected function EnvoieEntetes(& $api)
