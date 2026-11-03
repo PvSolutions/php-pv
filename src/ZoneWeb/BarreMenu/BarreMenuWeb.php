@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\BarreMenu ;
 
-#[\AllowDynamicProperties]
 class BarreMenuWeb extends \Pv\ZoneWeb\ComposantRendu\ComposantRendu
 {
 	public $TypeComposant = 'BarreMenuHTML' ;
@@ -140,7 +139,7 @@ class BarreMenuWeb extends \Pv\ZoneWeb\ComposantRendu\ComposantRendu
 		$ctn .= '<a href="'.$menu->ObtientUrl().'"' ;
 		if($menu->NomClasseCSS != '')
 		{
-			$ctn .= ' class="'.$this->NomClasseCSS.((! $menu->EstSelectionne) ? '' : ' '.$this->NomClasseCSSSelect).'"' ;
+			$ctn .= ' class="'.$menu->NomClasseCSS.((! $menu->EstSelectionne) ? '' : ' '.$this->NomClasseCSSSelect).'"' ;
 		}
 		elseif($menu->EstSelectionne)
 			$ctn .= ' class="'.$this->NomClasseCSSSelect.'"' ;

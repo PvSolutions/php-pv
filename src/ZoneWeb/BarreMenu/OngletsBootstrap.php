@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\BarreMenu ;
 
-#[\AllowDynamicProperties]
 class OngletsBootstrap extends \Pv\ZoneWeb\BarreMenu\BarreMenuWeb
 {
 	public $NomClasseCSSMenuRacine = "MenuRacine" ;
@@ -10,6 +9,7 @@ class OngletsBootstrap extends \Pv\ZoneWeb\BarreMenu\BarreMenuWeb
 	public $InclureRenduMiniature = 0 ;
 	public $CentrerMenu = 1 ;
 	public $ClasseTailleFa = "fa-4x" ;
+	public $TotalColonnes = 0 ;
 	protected function RenduDefinitionsMenuRacine()
 	{
 		$ctn = '' ;
