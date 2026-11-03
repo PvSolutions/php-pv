@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\SliderJs ;
 
-#[\AllowDynamicProperties]
 class JqMenuCamera extends \Pv\ZoneWeb\SliderJs\JQueryCamera
 {
 	public $NomColLibMenu = "" ;
@@ -47,7 +46,7 @@ slide'.$this->IDInstanceCalc.'.camera(cfgInit) ;' ;
 		$ctnCamera = parent::RenduDispositifBrutSpec() ;
 		$ctn .= '<table id="Conteneur_'.$this->IDInstanceCalc.'" width="'.$this->Largeur.'" cellspacing="0" cellpadding="0">
 <tr>
-<td width="'.$this->LargeurMenu.'" bgcolor="'.$this->CouleurArrMenu.'" style="padding:8px">'.PHP_EOL ;
+<td width="'.$this->PourcentLargeurMenu.'%" bgcolor="'.$this->CouleurArrMenu.'" style="padding:8px">'.PHP_EOL ;
 		$ctn .= $this->RenduMenu().PHP_EOL ;
 		$ctn .= '</td>
 <td width="'.(100 - $this->PourcentLargeurMenu).'%">'.PHP_EOL ;

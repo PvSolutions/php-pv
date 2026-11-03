@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ElementRendu ;
 
-#[\AllowDynamicProperties]
 class ElementRendu extends \Pv\Objet\Objet
 {
 	public $UrlsReferantsSurs = array() ;
@@ -19,6 +18,7 @@ class ElementRendu extends \Pv\Objet\Objet
 	public $MessageMaxRendusAtteint = "<p>Vous avez atteint le maximum de rendus autoris&eacute;s</p>" ;
 	public $DelaiExpirRendu = 300 ;
 	public $InfosRendu = array() ;
+	public $ZoneParent ;
 	protected function RestaureInfosRendu()
 	{
 		if(! in_array($_SESSION[$this->IDInstanceCalc."_InfosRendu"], $_SESSION))

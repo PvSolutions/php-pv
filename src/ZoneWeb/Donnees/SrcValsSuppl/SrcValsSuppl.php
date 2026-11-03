@@ -2,14 +2,13 @@
 
 namespace Pv\ZoneWeb\Donnees\SrcValsSuppl ;
 
-#[\AllowDynamicProperties]
 class SrcValsSuppl
 {
 	public $InclureHtml = false ;
 	public $SuffixeHtml = "_html" ;
 	public $InclureUrl = false ;
 	public $SuffixeUrl = "_query_string" ;
-	public $LignesDonneesBrutes = null ;
+	public $LigneDonneesBrutes = null ;
 	protected function AppliqueFonct($nomFonct, & $lgn, $suffixe)
 	{
 		$res = array() ;
