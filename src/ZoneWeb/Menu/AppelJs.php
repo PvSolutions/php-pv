@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\Menu ;
 
-#[\AllowDynamicProperties]
 class AppelJs extends \Pv\ZoneWeb\Menu\MenuWeb
 {
 	public $NomFonct ;
