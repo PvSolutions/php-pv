@@ -2,7 +2,6 @@
 
 namespace Pv\InterfPaiement ;
 
-#[\AllowDynamicProperties]
 class InterfPaiement extends \Pv\IHM\IHM
 {
 	protected $_ServsVendus = array() ;
@@ -35,6 +34,8 @@ class InterfPaiement extends \Pv\IHM\IHM
 		"paiement_reussi" => "R&eacute;ussi",
 	) ;
 	public $TitreEtatExecutionNonTrouve = "En cours" ;
+	protected $FltIdTransactPaie = null ;
+	protected $FltDesign = null ;
 	public function ObtientUrl()
 	{
 		return $this->UrlRacine() ;
@@ -623,7 +624,7 @@ class InterfPaiement extends \Pv\IHM\IHM
 	public function RemplitTablTransactsPaie(& $tabl)
 	{
 		$bd = $this->CreeBdTransaction() ;
-		$tabl->FournisseurDonnees = new PvFournisseurDonneesSql() ;
+		$tabl->FournisseurDonnees = new \Pv\FournisseurDonnees\Sql() ;
 		$tabl->FournisseurDonnees->BaseDonnees = $this->CreeBdTransaction() ;
 		$tabl->FournisseurDonnees->RequeteSelection = $this->NomTableTransaction ;
 		$this->FltIdTransactPaie = $tabl->InsereFltSelectHttpGet("id_transaction", "id_transaction = <self>") ;

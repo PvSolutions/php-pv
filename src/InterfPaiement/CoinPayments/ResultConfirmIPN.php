@@ -2,8 +2,7 @@
 
 namespace Pv\InterfPaiement\CoinPayments ;
 
-#[\AllowDynamicProperties]
-class \Pv\InterfPaiement\CoinPayments\ResultConfirmIPN
+class ResultConfirmIPN
 {
 	public $Methode = -1 ;
 	public $CodeErreur = "non_initialise" ;

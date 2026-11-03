@@ -2,7 +2,6 @@
 
 namespace Pv\InterfPaiement\CinetpayV2 ;
 
-#[\AllowDynamicProperties]
 class CinetpayV2 extends \Pv\InterfPaiement\InterfPaiement
 {
 	public $ApiKeyCompteMarchand = "" ;

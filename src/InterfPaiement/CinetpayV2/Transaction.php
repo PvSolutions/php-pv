@@ -2,7 +2,6 @@
 
 namespace Pv\InterfPaiement\CinetpayV2 ;
 
-#[\AllowDynamicProperties]
 class Transaction extends \Pv\InterfPaiement\Transaction
 {
 	public $Monnaie = 'XOF' ;

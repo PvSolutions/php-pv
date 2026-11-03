@@ -2,7 +2,6 @@
 
 namespace Pv\InterfPaiement ;
 
-#[\AllowDynamicProperties]
 class ServiceVendu
 {
 	public $NomElementInterfPaiemt ;
@@ -11,6 +10,7 @@ class ServiceVendu
 	public $UrlSucces = "" ;
 	public $UrlEchec = "" ;
 	public $LargeurBoiteDialogue = "600" ;
+	public $ApplicationParent = null ;
 	public function & ApplicationParent()
 	{
 		return $this->InterfPaiemtParent->ApplicationParent ;
