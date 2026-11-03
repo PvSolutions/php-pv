@@ -2,7 +2,6 @@
 
 namespace Pv\ApiRestful\Auth ;
 
-#[\AllowDynamicProperties]
 class Basique extends Auth
 {
 	protected function CleIdMembre()

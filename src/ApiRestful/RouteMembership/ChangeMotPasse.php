@@ -2,7 +2,6 @@
 
 namespace Pv\ApiRestful\RouteMembership ;
 
-#[\AllowDynamicProperties]
 class ChangeMotPasse extends \Pv\ApiRestful\Route\Filtrable
 {
 	public $AutoriserAjout = 0 ;
@@ -10,6 +9,9 @@ class ChangeMotPasse extends \Pv\ApiRestful\Route\Filtrable
 	public $AutoriserSuppr = 0 ;
 	public $MsgMotPasseIncorrect = "L'ancien mot de passe est incorrect" ;
 	public $AutoriserDesact = 0 ;
+	public $FltIdMembre = null ;
+	public $FltAncMotPasse = null ;
+	public $FltNouvMotPasse = null ;
 	protected function PrepareExecution()
 	{
 		parent::PrepareExecution() ;

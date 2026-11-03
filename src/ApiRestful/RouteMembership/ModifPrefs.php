@@ -2,13 +2,19 @@
 
 namespace Pv\ApiRestful\RouteMembership ;
 
-#[\AllowDynamicProperties]
 class ModifPrefs extends \Pv\ApiRestful\Route\Filtrable
 {
 	public $AutoriserAjout = false ;
 	public $AutoriserModif = true ;
 	public $AutoriserSuppr = false ;
 	public $AutoriserDesact = false ;
+	public $FltIdMembre = null ;
+	public $FltLogin = null ;
+	public $FltEmail = null ;
+	public $FltNom = null ;
+	public $FltPrenom = null ;
+	public $FltAdresse = null ;
+	public $FltContact = null ;
 	protected function PrepareExecution()
 	{
 		parent::PrepareExecution() ;

@@ -2,7 +2,6 @@
 
 namespace Pv\ApiRestful\Route ;
 
-#[\AllowDynamicProperties]
 class Route extends \Pv\Objet\Objet
 {
 	public $MethodeHttp ;
@@ -14,6 +13,9 @@ class Route extends \Pv\Objet\Objet
 	public $Privileges = array() ;
 	public $PrivilegesStricts = 0 ;
 	public $ArreterExecution = false ;
+	public $Requete = null ;
+	public $Reponse = null ;
+	public $ContenuReponse = null ;
 	public function ApprouveAppel()
 	{
 		return 1 ;

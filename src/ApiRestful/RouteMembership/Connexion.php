@@ -2,7 +2,6 @@
 
 namespace Pv\ApiRestful\RouteMembership ;
 
-#[\AllowDynamicProperties]
 class Connexion extends \Pv\ApiRestful\Route\Filtrable
 {
 	public $NecessiteMembreConnecte = 0 ;
@@ -21,6 +20,11 @@ class Connexion extends \Pv\ApiRestful\Route\Filtrable
 	public $MessageAuthADEchoue = "Echec de l'authentification sur le serveur Active Directory" ;
 	public $MessageAuthServeurADInaccessible = "Le serveur Active Directory est indisponible" ;
 	public $MessagesErreurValidation = array() ;
+	public $FltDevice = null ;
+	public $FltLogin = null ;
+	public $FltMotPasse = null ;
+	public $FltSeSouvenir = null ;
+	public $IdMembre = 0 ;
 	public function ExecuteInstructions()
 	{
 		$this->FltDevice = $this->InsereFltSelectHttpCorps($this->NomParamDevice) ;

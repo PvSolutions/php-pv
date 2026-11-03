@@ -2,7 +2,6 @@
 
 namespace Pv\ApiRestful\Route ;
 
-#[\AllowDynamicProperties]
 class Element extends Editable
 {
 	public $MethodeHttp = "" ;
@@ -15,6 +14,9 @@ class Element extends Editable
 	public $MessageException ;
 	protected $ModeEdition = 0 ;
 	public $ErreurSiAucunElement = true ;
+	public $ElementsEnCours = array() ;
+	public $ElementEnCours = array() ;
+	public $ElementEnCoursTrouve = 0 ;
 	public function ApprouveAppel()
 	{
 		$methodeHttp = $this->ApiParent->MethodeHttp ;

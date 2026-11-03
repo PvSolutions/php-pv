@@ -2,7 +2,6 @@
 
 namespace Pv\ApiRestful ;
 
-#[\AllowDynamicProperties]
 class ApiRestful extends \Pv\IHM\IHM
 {
 	public $TypeIHM = "API" ;
@@ -76,6 +75,14 @@ class ApiRestful extends \Pv\IHM\IHM
 	public $NomParamSensTriCollection = "sort" ;
 	public $NomParamColonnesCollection = "fields" ;
 	public $InclureMetadatasEntete = true ;
+	public $MethodeHttp = "" ;
+	public $ValeurParamRoute = "" ;
+	public $ArgsRouteAppelee = array() ;
+	public $RouteAppelee = null ;
+	public $RouteConnexion = null ;
+	public $RouteInscription = null ;
+	public $RouteRecouvreMP = null ;
+	public $PrivilegesPassePartout = array() ;
 	public function CreeBDPrinc()
 	{
 		return $this->ApplicationParent->CreeBDPrinc() ;
@@ -137,7 +144,7 @@ class ApiRestful extends \Pv\IHM\IHM
 	}
 	public function & InsereRoutePrinc($nom, $cheminRoute)
 	{
-		return $this->InsereRoute($nom, $chemin, $this->CreeRoutePrinc()) ;
+		return $this->InsereRoute($nom, $cheminRoute, $this->CreeRoutePrinc()) ;
 	}
 	public function CreeCollectionPrinc()
 	{
@@ -145,7 +152,7 @@ class ApiRestful extends \Pv\IHM\IHM
 	}
 	public function & InsereCollectionPrinc($nom, $cheminRoute)
 	{
-		return $this->InsereRoute($nom, $chemin, $this->CreeCollectionPrinc()) ;
+		return $this->InsereRoute($nom, $cheminRoute, $this->CreeCollectionPrinc()) ;
 	}
 	public function CreeElementPrinc()
 	{
@@ -153,15 +160,15 @@ class ApiRestful extends \Pv\IHM\IHM
 	}
 	public function & InsereElementPrinc($nom, $cheminRoute)
 	{
-		return $this->InsereRoute($nom, $chemin, $this->CreeElementPrinc()) ;
+		return $this->InsereRoute($nom, $cheminRoute, $this->CreeElementPrinc()) ;
 	}
 	public function & InsereSinglePrinc($nom, $cheminRoute)
 	{
-		return $this->InsereRoute($nom, $chemin, $this->CreeElementPrinc()) ;
+		return $this->InsereRoute($nom, $cheminRoute, $this->CreeElementPrinc()) ;
 	}
 	public function & InsereIndividuelPrinc($nom, $cheminRoute)
 	{
-		return $this->InsereRoute($nom, $chemin, $this->CreeElementPrinc()) ;
+		return $this->InsereRoute($nom, $cheminRoute, $this->CreeElementPrinc()) ;
 	}
 	public function & InsereRouteParDefaut($route)
 	{

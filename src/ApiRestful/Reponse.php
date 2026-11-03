@@ -2,7 +2,6 @@
 
 namespace Pv\ApiRestful ;
 
-#[\AllowDynamicProperties]
 class Reponse extends MessageHttp
 {
 	public $NomFichierAttache ;

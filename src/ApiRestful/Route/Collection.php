@@ -2,7 +2,6 @@
 
 namespace Pv\ApiRestful\Route ;
 
-#[\AllowDynamicProperties]
 class Collection extends Filtrable
 {
 	public $MethodeHttp = "GET" ;
@@ -19,6 +18,8 @@ class Collection extends Filtrable
 	public $IndiceColonneTri = 0 ;
 	public $NePasTrier = 0 ;
 	public $SensColonneTri ;
+	public $ValeurSensTri = "" ;
+	public $SourceValeursSuppl = null ;
 	public $TriPossible = 1 ;
 	public $RangeeEnCours = -1 ;
 	public $MessageAucunElement ;
@@ -253,9 +254,9 @@ class Collection extends Filtrable
 				{
 					continue ;
 				}
-				for($k=0; $k<count($this->NomsColonnes); $k++)
+				for($k=0; $k<count($this->NomsColonne); $k++)
 				{
-					if(strtolower($defCol->NomDonnees) == strtolower($this->NomsColonnes[$k]))
+					if(strtolower($defCol->NomDonnees) == strtolower($this->NomsColonne[$k]))
 					{
 						$this->DefinitionsColonnes[$j]->Visible = false ;
 						break ;

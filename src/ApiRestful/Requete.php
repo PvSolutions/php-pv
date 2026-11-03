@@ -2,7 +2,6 @@
 
 namespace Pv\ApiRestful ;
 
-#[\AllowDynamicProperties]
 class Requete extends MessageHttp
 {
 	public $Methode ;
@@ -12,6 +11,7 @@ class Requete extends MessageHttp
 	public $EnteteAuthType ;
 	public $EnteteAuthCredentials ;
 	public $AttrsContentType = array() ;
+	public $EnteteEncodage = "" ;
 	public $CheminRelatifRoute ;
 	public $CorpsBrut ;
 	public $Corps ;
