@@ -2,7 +2,6 @@
 
 namespace Pv\ServeurSocket ;
 
-#[\AllowDynamicProperties]
 class ServeurSocket extends \Pv\ServicePersist\ServicePersist
 {
 	protected $Flux = false ;
@@ -25,6 +24,7 @@ class ServeurSocket extends \Pv\ServicePersist\ServicePersist
 	public $DelaiAttente = 0 ;
 	public $MaxSessions = 0 ;
 	protected $DernErrEnvoiDemande ;
+	protected $ErreurOuvr = null ;
 	protected function InitConfig()
 	{
 		parent::InitConfig() ;
