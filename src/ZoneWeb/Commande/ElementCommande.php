@@ -13,6 +13,7 @@ class ElementCommande extends \Pv\ZoneWeb\ElementRendu\ElementRendu
 	public $ZoneParent = null ;
 	public $ApplicationParent = null ;
 	public $FormulaireDonneesParent = null ;
+	public $TableauDonneesParent = null ;
 	public function AdopteCommande($indice, & $commande)
 	{
 		$this->IndiceCommande = $indice ;
