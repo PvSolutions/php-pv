@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\RapportDonnees ;
 
-#[\AllowDynamicProperties]
 class RapportDonnees extends \Pv\ZoneWeb\ComposantRendu\ComposantDonneesSimple
 {
 	public $TypeComposant = "RapportHTML" ;
@@ -17,6 +16,7 @@ class RapportDonnees extends \Pv\ZoneWeb\ComposantRendu\ComposantDonneesSimple
 	public $FiltresSelection = array() ;
 	public $DessinFltsSelect ;
 	public $TitreFormulaireFiltres = "" ;
+	public $AlignTitreFormulaireFiltres = "left" ;
 	public $AlignBoutonSoumettreFormulaireFiltres = "left" ;
 	public $TitreBoutonSoumettreFormulaireFiltres = "Appliquer" ;
 	public $ToujoursAfficher = 0 ;
