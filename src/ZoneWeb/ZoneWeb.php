@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb ;
 
-#[\AllowDynamicProperties]
 class ZoneWeb extends \Pv\IHM\Zone
 {
 	public $TagTitre = "h2" ;
@@ -17,6 +16,7 @@ class ZoneWeb extends \Pv\IHM\Zone
 	public $DocumentWebSelect ;
 	public $ActiverRoutes = false ;
 	public $CorrigerCheminsRoute = true ;
+	public $ValeurParamRoute = "" ;
 	public $PreparerComposants = false ;
 	public $ArgsRouteAppelee = array() ;
 	public $DefinitionTypeDocument ;
