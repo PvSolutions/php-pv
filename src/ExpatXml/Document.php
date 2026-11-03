@@ -2,8 +2,7 @@
 
 namespace Pv\ExpatXml ;
 
-#[\AllowDynamicProperties]
-class Document extends ExpatXmlNode
+class Document extends Node
 {
 	public $Path = "" ;
 	public function RootNode()
@@ -14,6 +13,6 @@ class Document extends ExpatXmlNode
 	}
 	public function CreateNode()
 	{
-		return new ExpatXmlNode() ;
+		return new Node() ;
 	}
 }

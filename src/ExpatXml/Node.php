@@ -2,8 +2,7 @@
 
 namespace Pv\ExpatXml ;
 
-#[\AllowDynamicProperties]
-class Node extends ExpatXmlElement
+class Node extends Element
 {
 	public $RegisterChildNodes = 1 ;
 	public $RegisterAttributes = 1 ;

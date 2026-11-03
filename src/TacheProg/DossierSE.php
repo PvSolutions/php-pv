@@ -2,7 +2,6 @@
 
 namespace Pv\TacheProg ;
 
-#[\AllowDynamicProperties]
 class DossierSE extends \Pv\TacheProg\TacheProg
 {
 	public $CheminAbsoluDossier ;
@@ -34,7 +33,7 @@ class DossierSE extends \Pv\TacheProg\TacheProg
 					$this->TraiteFichier($nomFichier) ;
 					if($this->AutoSupprFichier && ! $this->AnnuleSupprFichier)
 					{
-						$cheminFichier = $this->CheminAbsoluFichier.'/'.$nomFichier ;
+						$cheminFichier = $this->CheminAbsoluDossier.'/'.$nomFichier ;
 						if(! is_dir($cheminFichier))
 						{
 							unlink($cheminFichier) ;

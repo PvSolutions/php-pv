@@ -2,7 +2,6 @@
 
 namespace Pv\IHM\Zone ;
 
-#[\AllowDynamicProperties]
 class Script extends \Pv\Objet\Objet
 {
     /*

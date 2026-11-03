@@ -2,7 +2,6 @@
 
 namespace Pv\IHM ;
 
-#[\AllowDynamicProperties]
 class Zone extends \Pv\IHM\IHM
 {
 	public $TypeIHM = "zone" ;
@@ -117,7 +116,10 @@ class Zone extends \Pv\IHM\IHM
 	public $NomClasseRemplisseurConfigMembership = "PvRemplisseurConfigMembershipSimple" ;
 	public $RemplisseurConfigMembership ;
 	public $MessageScriptMalRefere = "<p>Ce script n'est pas bien refere. Il ne peut etre affiche.</p>" ;
+	public $MessageScriptIndisponible = "<p>Ce script n'est pas disponible. Veuillez contacter les administrateurs.</p>" ;
 	public $AnnulDetectMemberCnx = 0 ;
+	public $RenduEnCours = 0 ;
+	public $ScriptPourRendu = null ;
 	public function NatureZone()
 	{
 		return "base" ;
@@ -196,7 +198,7 @@ else
 		$ok = 0 ;
 		if(count($this->PrivilegesExceptions) > 0)
 		{
-			$ok = $this->ZoneParent->PossedePrivileges($this->PrivilegesExceptions) ;
+			$ok = $this->PossedePrivileges($this->PrivilegesExceptions) ;
 		}
 		if($this->ExceptionsVisiblesPourSuperAdmin && $this->MembreSuperAdminConnecte())
 		{

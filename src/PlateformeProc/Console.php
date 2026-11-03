@@ -2,7 +2,6 @@
 
 namespace Pv\PlateformeProc ;
 
-#[\AllowDynamicProperties]
 class Console extends PlateformeProc
 {
 	public function ObtientNomOS()
@@ -56,7 +55,7 @@ class Console extends PlateformeProc
 		$execPath = \Pv\Application\Application::ObtientCheminPHP() ;
 		$cmd = realpath(dirname(__FILE__).'/../../'.$prog->CheminFichierRelatif) ;
 		$chemJournal = '' ;
-		if($this->SortieDansFichier == 1)
+		if($prog->SortieDansFichier == 1)
 		{
 			$chemJournal = dirname($cmd).'/'.$prog->IDInstanceCalc.'.log' ;
 		}

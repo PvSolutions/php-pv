@@ -2,7 +2,6 @@
 
 namespace Pv\ExpatXml ;
 
-#[\AllowDynamicProperties]
 class Parser
 {
 	public $XmlObject = null;
@@ -17,7 +16,7 @@ class Parser
 	public $NameCaseSensitive = 1 ;
 	protected function InitOutput($path="")
 	{
-		$this->Output = new ExpatXmlDocument();
+		$this->Output = new Document();
 		$this->Output->Path = $path ;
 		$this->ErrorString = "" ;
 		$this->init_Parser() ;

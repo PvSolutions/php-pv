@@ -2,7 +2,6 @@
 
 namespace Pv\ExpatXml ;
 
-#[\AllowDynamicProperties]
 class Element
 {
 	public $Name = "" ;
@@ -15,7 +14,7 @@ class Element
 	{
 		if(! $this->RegisterElements)
 			return ;
-		$element = new ExpatXmlElement() ;
+		$element = new Element() ;
 		$element->ElementType = $type ;
 		$element->ElementName = $name ;
 		$element->ElementValue = $value ;
