@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ChartJs ;
 
-#[\AllowDynamicProperties]
 class ChartJs extends \Pv\ZoneWeb\ComposantRendu\ComposantDonneesSimple
 {
 	public $TypeComposant = "Chart" ;
@@ -191,7 +190,7 @@ class ChartJs extends \Pv\ZoneWeb\ComposantRendu\ComposantDonneesSimple
 		$this->CalculeElementsRendu() ;
 		$ctn = '' ;
 		$ctn .= $this->RenduSource() ;
-		$ctn .= '<canvas id="'.$this->IDInstanceCalc.'" width="'.$this->Largeur.'" height="'.$this->hauteur.'"></canvas>'.PHP_EOL ;
+		$ctn .= '<canvas id="'.$this->IDInstanceCalc.'" width="'.$this->Largeur.'" height="'.$this->Hauteur.'"></canvas>'.PHP_EOL ;
 		$ctn .= $this->RenduDefsJs() ;
 		return $ctn ;
 	}
