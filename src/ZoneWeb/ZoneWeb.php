@@ -285,10 +285,6 @@ class ZoneWeb extends \Pv\IHM\Zone
 	{
 		return $this->PourImpression ;
 	}
-	public function InvoqueScriptSpec($nomScript, $params=array(), $valeurPost=array(), $async=1)
-	{
-		return PvApplication::TelechargeUrl($this->ObtientUrlScript($nomScript, $params, 0), $valeurPost, $async) ;
-	}
 	public function Execute()
 	{
 		if(! session_id())

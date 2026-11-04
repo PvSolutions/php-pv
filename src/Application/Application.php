@@ -57,17 +57,6 @@ class Application extends \Pv\Objet\Objet
 		$this->ChargeServsVendus() ;
 		$this->ChargeElementHorsLigne() ;
 	}
-	public function InscritCtrlTachesProgs($nomElem='ctrlTachesProgs')
-	{
-		$this->CtrlTachesProgs = new \Pv\TacheCtrl\ProgsApp() ;
-		$this->InscritTacheProg($nomElem, $this->CtrlTachesProgs) ;
-	}
-	public function InscritCtrlServsPersists($nomElem='ctrlTachesProgs')
-	{
-		$this->CtrlServsPersists = new \Pv\TacheProg\CtrlServsPersists() ;
-		$this->InscritTacheProg($nomElem, $this->CtrlServsPersists) ;
-		return $this->CtrlServsPersists ;
-	}
 	public function & InscritStopServsPersists($nomElem='stopTachesProgs')
 	{
 		$stopServsPersists = new \Pv\ServicePersist\Stop() ;

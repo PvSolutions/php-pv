@@ -900,12 +900,5 @@ else
 	public function RedirigeVersScript(& $script, $params=array())
 	{
 	}
-	public function InvoqueScript($nomScript, $params=array(), $valeurPost=array(), $async=1)
-	{
-		return $this->InvoqueScriptSpec($nomScript, $params, $valeurPost, $async) ;
-	}
-	protected function InvoqueScriptSpec($nomScript, $params=array(), $valeurPost=array(), $async=1)
-	{
-	}
 }
 
