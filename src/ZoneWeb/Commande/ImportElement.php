@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\Commande ;
 
-#[\AllowDynamicProperties]
 class ImportElement extends \Pv\ZoneWeb\Commande\FormulaireDonnees
 {
 	public $FormatFichier ;
@@ -10,12 +9,15 @@ class ImportElement extends \Pv\ZoneWeb\Commande\FormulaireDonnees
 	public $MessageErreurFiltreNonDefini = "Le champ fichier n'est pas defini" ;
 	public $MessageErreurMauvaiseExtension = "Extension de fichier non prise en charge" ;
 	public $MessageErreurAucuneColonne = "Aucune colonne n'est dÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â©finie" ;
+	public $FiltresEdition = array() ;
+	public $Colonnes = array() ;
+	public $NomsParametresAcceptes = array() ;
 	protected $ColonnesSelection = array() ;
 	protected $ColonnesEdition = array() ;
 	protected function InitConfig()
 	{
 		parent::InitConfig() ;
-		$this->FormatFichier = new PvFmtCsvCommandeImportElement() ;
+		$this->FormatFichier = new \Pv\ZoneWeb\Commande\FmtCsvImportElement() ;
 	}
 	protected function ExecuteInstructions()
 	{

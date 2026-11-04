@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\Commande ;
 
-#[\AllowDynamicProperties]
 class AppelFonctJS extends \Pv\ZoneWeb\Commande\RedirectionHttp
 {
 	public $FenetreCible = "" ;

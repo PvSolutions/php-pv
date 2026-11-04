@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\Commande ;
 
-#[\AllowDynamicProperties]
 class Commande extends \Pv\ZoneWeb\ElementRendu\ElementRendu
 {
 	public $Visible = true ;
@@ -16,6 +15,7 @@ class Commande extends \Pv\ZoneWeb\ElementRendu\ElementRendu
 	public $ZoneParent ;
 	public $ApplicationParent ;
 	public $NomElementFormulaireDonnees = "" ;
+	public $NomElementTableauDonnees = "" ;
 	public $NomElementSousComposantRendu = "" ;
 	public $CheminIcone ;
 	public $InclureLibelle = true ;
@@ -36,6 +36,8 @@ class Commande extends \Pv\ZoneWeb\ElementRendu\ElementRendu
 	public $InscrireLienReprendre = false ;
 	public $UrlLienAnnuler = "" ;
 	public $UrlLienReprendre = "" ;
+	public $LibelleLienAnnuler = "" ;
+	public $LibelleLienReprendre = "" ;
 	public $ParamsExecution = array() ;
 	public function ExtraitParamsExecution()
 	{
@@ -56,7 +58,7 @@ class Commande extends \Pv\ZoneWeb\ElementRendu\ElementRendu
 	}
 	public function ErreurNonRenseignee()
 	{
-		return $this->MessageErreur == "" ;
+		return $this->MessageExecution == "" ;
 	}
 	public function & InsereLien($url, $titre)
 	{

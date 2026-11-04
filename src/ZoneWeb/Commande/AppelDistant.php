@@ -2,13 +2,13 @@
 
 namespace Pv\ZoneWeb\Commande ;
 
-#[\AllowDynamicProperties]
 class AppelDistant extends \Pv\ZoneWeb\Commande\Executer
 {
 	public $NomZoneAppelDistant ;
 	public $NomMethodeDistante ;
 	public $AppelDistant ;
 	public $ResultDistant ;
+	public $ZoneAppelDistant ;
 	protected function VerifiePreRequis()
 	{
 		parent::VerifiePreRequis() ;
