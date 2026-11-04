@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\PChart ;
 
-#[\AllowDynamicProperties]
 class Baton extends \Pv\ZoneWeb\PChart\Diagramme
 {
 	public $InscrirePointilles = 0 ;
