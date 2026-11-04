@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\TableauDonnees\FormatColonne ;
 
-#[\AllowDynamicProperties]
 class DateFr extends \Pv\ZoneWeb\TableauDonnees\FormatColonne\FormatColonne
 {
 	public $InclureHeure = 0 ;
@@ -20,7 +19,7 @@ class DateFr extends \Pv\ZoneWeb\TableauDonnees\FormatColonne\FormatColonne
 	}
 	public function InstrsJsEncode(& $composant, $colonne)
 	{
-		$ctn = 'var val = (donnees['.svc_json_encode($this->NomDonnees).'] !== undefined) ? donnees['.svc_json_encode($this->NomDonnees).'] : null ;
+		$ctn = 'var val = (donnees['.svc_json_encode($colonne->NomDonnees).'] !== undefined) ? donnees['.svc_json_encode($colonne->NomDonnees).'] : null ;
 var valCellule = "" ;
 if(val !== null) {
 var attrsDate = val.split("-") ;
@@ -37,5 +36,6 @@ valCellule = attrsHeure[0] + "/" + attrsDate[1] + "/" + attrsDate[0] + " " + ((a
 		$ctn .= '}
 }
 noeudCellule.innerText = valCellule ;' ;
+		return $ctn ;
 	}
 }

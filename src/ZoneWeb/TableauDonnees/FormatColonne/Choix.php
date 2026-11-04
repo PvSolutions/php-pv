@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\TableauDonnees\FormatColonne ;
 
-#[\AllowDynamicProperties]
 class Choix extends \Pv\ZoneWeb\TableauDonnees\FormatColonne\FormatColonne
 {
 	public $ValeursChoix = array() ;

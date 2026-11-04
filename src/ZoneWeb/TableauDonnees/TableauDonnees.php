@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\TableauDonnees ;
 
-#[\AllowDynamicProperties]
 class TableauDonnees extends \Pv\ZoneWeb\ComposantRendu\Parametrable
 {
 	public $Titre = "" ;

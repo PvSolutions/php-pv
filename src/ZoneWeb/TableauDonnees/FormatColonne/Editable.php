@@ -2,9 +2,9 @@
 
 namespace Pv\ZoneWeb\TableauDonnees\FormatColonne ;
 
-#[\AllowDynamicProperties]
 class Editable extends \Pv\ZoneWeb\TableauDonnees\FormatColonne\FormatColonne
 {
+	public $Composant ;
 	public $NomParametrePost ;
 	protected $NomClasseComposant  ;
 	protected function InitConfig()

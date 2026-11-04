@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\TableauDonnees\FormatColonne ;
 
-#[\AllowDynamicProperties]
 class Monnaie extends \Pv\ZoneWeb\TableauDonnees\FormatColonne\FormatColonne
 {
 	public $MaxDecimals = 3 ;
@@ -26,6 +25,6 @@ parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 val = parts.join(".");
 }
 noeudCellule.innerText = val ;' ;
-		return 'noeudCellule.innerHTML = '.svc_json_encode($this->ValeurParDefaut).' ;' ;
+		return $ctn ;
 	}
 }
