@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ComposantRendu ;
 
-#[\AllowDynamicProperties]
 class ComposantRendu extends \Pv\ZoneWeb\ElementRendu\ElementRendu
 {
 	public $ContenuAvantRendu = "" ;
@@ -14,6 +13,8 @@ class ComposantRendu extends \Pv\ZoneWeb\ElementRendu\ElementRendu
 	public $ApplicationParent = null ;
 	public $NomElementScript = "" ;
 	public $NomElementZone = "" ;
+	public $NomElementComposantRendu = "" ;
+	public $NomElementFiltre = "" ;
 	public $FournisseurDonnees = null ;
 	public $TypeComposant = "base" ;
 	public $FonctionComposant = "base" ;
@@ -81,7 +82,7 @@ class ComposantRendu extends \Pv\ZoneWeb\ElementRendu\ElementRendu
 	public function AdopteComposantRendu($nom, & $comp)
 	{
 		$this->NomElementComposantRendu = $nom ;
-		$this->ComposantRenduParent = & $null ;
+		$this->ComposantRenduParent = & $comp ;
 		$this->AdopteScript($comp->NomElementScript.'_'.$nom, $comp->ScriptParent) ;
 	}
 	public function AdopteFiltre($nom, & $filtre)

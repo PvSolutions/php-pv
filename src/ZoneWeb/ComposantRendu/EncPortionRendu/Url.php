@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ComposantRendu\EncPortionRendu ;
 
-#[\AllowDynamicProperties]
 class Url extends \Pv\ZoneWeb\ComposantRendu\EncPortionRendu\Enc
 {
 	public $AppliquerTout = 1 ;

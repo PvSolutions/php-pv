@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ComposantRendu ;
 
-#[\AllowDynamicProperties]
 class BlocAjax extends \Pv\ZoneWeb\ComposantRendu\BaliseHtml
 {
 	public $TexteMsgSurExpirationAtteint = "" ;
@@ -48,7 +47,7 @@ bloc'.$this->IDInstanceCalc.'.Remplit() ;
 	}
 	public function InscritSupport(& $composantIU)
 	{
-		$this->ComposantSupport = & $composantIU ;
+		$this->Support = & $composantIU ;
 		$composantIU->AdopteComposantUI($this->IDInstanceCalc."_support", $this) ;
 	}
 	public function RecupContenu()

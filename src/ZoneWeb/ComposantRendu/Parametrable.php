@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ComposantRendu ;
 
-#[\AllowDynamicProperties]
 class Parametrable extends Donnees
 {
 	public function & CreeFiltreRef($nom, & $filtreRef)

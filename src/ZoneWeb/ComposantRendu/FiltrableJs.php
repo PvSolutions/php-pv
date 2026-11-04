@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ComposantRendu ;
 
-#[\AllowDynamicProperties]
 class FiltrableJs extends \Pv\ZoneWeb\ComposantRendu\Filtrable
 {
 	protected static $SourceIncluse = 0 ;

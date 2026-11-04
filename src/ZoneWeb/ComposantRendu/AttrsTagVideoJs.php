@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ComposantRendu ;
 
-#[\AllowDynamicProperties]
 class AttrsTagVideoJs
 {
 	public $Skin = "vjs-default-skin" ;

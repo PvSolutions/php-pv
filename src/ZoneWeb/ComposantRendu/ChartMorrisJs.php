@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ComposantRendu ;
 
-#[\AllowDynamicProperties]
 class ChartMorrisJs extends \Pv\ZoneWeb\ComposantRendu\FiltrableJs
 {
 	public $NomColonneX ;
@@ -40,7 +39,7 @@ Morris.'.$this->TypeChart.'('.svc_json_encode($this->CfgInit).') ;
 			foreach($lgns as $i => $lgn)
 			{
 				$donneesStat = array() ;
-				$donneesStat[$this->NomColonneX] = (isset($lgn[$this->NomColonneX])) ? $lgn[$this->ColonneY] : 0 ;
+				$donneesStat[$this->NomColonneX] = (isset($lgn[$this->NomColonneX])) ? $lgn[$this->NomColonneX] : 0 ;
 				foreach($this->NomColonnesY as $j => $nomCol)
 				{
 					$donneesStat[$nomCol] = (isset($lgn[$nomCol])) ? $lgn[$nomCol] : 0 ;

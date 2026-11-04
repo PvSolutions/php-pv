@@ -2,8 +2,7 @@
 
 namespace Pv\ZoneWeb\ComposantRendu ;
 
-#[\AllowDynamicProperties]
-class VideoJs extends PvComposantJSFiltrable
+class VideoJs extends \Pv\ZoneWeb\ComposantRendu\FiltrableJs
 {
 	public $AttrsTag ;
 	public $CheminFichierCSS = "css/video-js.min.css" ;
@@ -14,6 +13,7 @@ class VideoJs extends PvComposantJSFiltrable
 	public $NomColonneCheminVideo = "chemin_video" ;
 	public $NomColonneTitre ;
 	public $Largeur ;
+	public $Hauteur ;
 	public $MessageAucunElement = 'Aucune vid&eacute;o trouv&eacute;e' ;
 	public $MessageMauvaiseConfig = 'Le composant n\'a pas &eacute;t&eacute; configur&eacute; correctement.' ;
 	public $ElementsEnCours = null ;
