@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\FormatLbl ;
 
-#[\AllowDynamicProperties]
 class Web extends \Pv\ZoneWeb\FiltreDonnees\FormatLbl\FormalLbl
 {
 	public function Rendu($valeur, & $composant)

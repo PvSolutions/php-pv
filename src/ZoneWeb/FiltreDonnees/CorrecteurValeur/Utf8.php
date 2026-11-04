@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\CorrecteurValeur ;
 
-#[\AllowDynamicProperties]
 class Utf8 extends \Pv\ZoneWeb\FiltreDonnees\CorrecteurValeur\Correcteur
 {
 	public function Applique($valeur, & $filtre)

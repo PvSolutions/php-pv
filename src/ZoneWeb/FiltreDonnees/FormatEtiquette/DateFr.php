@@ -2,8 +2,7 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\FormatEtiquette ;
 
-#[\AllowDynamicProperties]
-class DateFr extends PvFmtEtiquetteFiltre
+class DateFr extends \Pv\ZoneWeb\FiltreDonnees\FormatEtiquette\FormatEtiquette
 {
 	public function Applique($valeur, & $filtre)
 	{

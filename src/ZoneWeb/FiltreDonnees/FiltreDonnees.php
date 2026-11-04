@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees ;
 
-#[\AllowDynamicProperties]
 class FiltreDonnees extends \Pv\Objet\Objet
 {
 	public $PrefixesLibelle = array() ;

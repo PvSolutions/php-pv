@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Marque ;
 
-#[\AllowDynamicProperties]
 class Marque
 {
 	public $Contenu ;

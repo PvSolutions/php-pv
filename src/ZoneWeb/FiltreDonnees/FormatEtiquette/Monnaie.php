@@ -2,8 +2,7 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\FormatEtiquette ;
 
-#[\AllowDynamicProperties]
-class Monnaie extends PvFmtEtiquetteFiltre
+class Monnaie extends \Pv\ZoneWeb\FiltreDonnees\FormatEtiquette\FormatEtiquette
 {
 	public $MaxDecimals = 3 ;
 	public $MinChiffres = 1 ;
