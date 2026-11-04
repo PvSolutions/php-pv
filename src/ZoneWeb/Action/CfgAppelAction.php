@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\Action ;
 
-#[\AllowDynamicProperties]
 class CfgAppelAction
 {
 	public $Async = true ;

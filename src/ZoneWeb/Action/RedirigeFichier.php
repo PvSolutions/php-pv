@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\Action ;
 
-#[\AllowDynamicProperties]
 class RedirigeFichier extends \Pv\ZoneWeb\Action\Action
 {
 	public $CheminFichierSource ;

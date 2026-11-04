@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\Action ;
 
-#[\AllowDynamicProperties]
 class ResultatRest extends \Pv\ZoneWeb\Action\Action
 {
 	protected $Data = 1 ;
