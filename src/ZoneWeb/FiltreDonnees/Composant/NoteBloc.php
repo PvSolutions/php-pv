@@ -2,9 +2,9 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class NoteBloc extends \Pv\ZoneWeb\FiltreDonnees\Composant\EditeurHtml
 {
+	public $Modifiable = true ;
 	public $CheminFichierJs = "js/noteBloc.js" ;
 	public $ValeurMin = 1 ;
 	public $ValeurMax = 5 ;

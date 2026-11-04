@@ -2,9 +2,10 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class Recaptcha2 extends \Pv\ZoneWeb\FiltreDonnees\Composant\ElementFormulaire
 {
+	public $ContenuRequeteVerif ;
+	public $ContenuReponseVerif ;
 	public static $SourceIncluse = 0 ;
 	public $CleSite ;
 	public $CleSecrete ;

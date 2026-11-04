@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class ZoneBoiteChoix extends \Pv\ZoneWeb\FiltreDonnees\Composant\ElementFormulaire
 {
 	public $FournisseurDonnees = null ;

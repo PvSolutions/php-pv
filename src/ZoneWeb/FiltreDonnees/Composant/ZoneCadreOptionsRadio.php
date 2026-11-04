@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class ZoneCadreOptionsRadio extends \Pv\ZoneWeb\FiltreDonnees\Composant\ZoneBoiteOptionsRadio
 {
 	public $NomParamCadre = "Cadre" ;

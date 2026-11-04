@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class ZoneBoiteOptionsRadio extends \Pv\ZoneWeb\FiltreDonnees\Composant\ZoneBoiteChoix
 {
 	public $MaxColonnesParLigne = 2 ;

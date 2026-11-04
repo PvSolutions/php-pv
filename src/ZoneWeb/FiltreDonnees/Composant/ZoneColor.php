@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class ZoneColor extends \Pv\ZoneWeb\FiltreDonnees\Composant\ElementFormulaire
 {
 	public $TypeEditeur = "input_text_color" ;

@@ -2,9 +2,10 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class Recaptcha3 extends \Pv\ZoneWeb\FiltreDonnees\Composant\ElementFormulaire
 {
+	public $ContenuRequeteVerif ;
+	public $ContenuReponseVerif ;
 	public static $ClesSiteInclus = array() ;
 	public $CleSite ;
 	public $Etiquette = '<img src="https://www.gstatic.com/images/icons/material/product/2x/recaptcha_24dp.png" class="devsite-product-logo" alt="reCAPTCHA" /> Valid&eacute; par <b>reCAPTCHA V3</b>' ;

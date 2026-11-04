@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class Select2 extends EditeurJQuery
 {
 	public $CheminFichierJs = "js/select2.min.js" ;
@@ -14,6 +13,7 @@ class Select2 extends EditeurJQuery
 	public $ActSupport ;
 	public $Largeur = '100%' ;
 	public $MaxElemsParPage = 30 ;
+	public $LibelleEtiqVide = "" ;
 	public $SeparateurLibelleEtiqVide = ", " ;
 	public $FiltresSelection = array() ;
 	public $InclureElementHorsLigne = 0 ;

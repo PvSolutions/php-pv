@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class EditeurJQuery extends \Pv\ZoneWeb\FiltreDonnees\Composant\EditeurHtml
 {
 	protected $CfgInst ;

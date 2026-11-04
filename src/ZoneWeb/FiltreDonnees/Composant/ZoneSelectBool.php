@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class ZoneSelectBool extends \Pv\ZoneWeb\FiltreDonnees\Composant\ZoneBoiteSelect
 {
 	public $SelectionStricte = true ;

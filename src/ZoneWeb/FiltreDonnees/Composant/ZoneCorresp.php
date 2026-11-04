@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\FiltreDonnees\Composant ;
 
-#[\AllowDynamicProperties]
 class ZoneCorresp extends \Pv\ZoneWeb\FiltreDonnees\Composant\ZoneEtiquette
 {
 	public $NomColonneValeur ;
@@ -24,7 +23,7 @@ class ZoneCorresp extends \Pv\ZoneWeb\FiltreDonnees\Composant\ZoneEtiquette
 		{
 			if($this->FournisseurDonnees->ExceptionTrouvee())
 			{
-				$this->Libelle = "Erreur : ".$this->DerniereException->Message ;
+				$this->Libelle = "Erreur : ".$this->FournisseurDonnees->DerniereException->Message ;
 			}
 			else
 			{
