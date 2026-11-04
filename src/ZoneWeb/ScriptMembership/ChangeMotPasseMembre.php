@@ -2,9 +2,15 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class ChangeMotPasseMembre extends \Pv\ZoneWeb\Script\Script
 {
+	public $FormPrinc ;
+	public $FiltreIdMembre ;
+	public $FiltreId ;
+	public $FiltreLogin ;
+	public $FiltreNouvMotPasse ;
+	public $FiltreConfMotPasse ;
+	public $MsgIdentifiantsIncorrects = "Mot de passe incorrect, veuillez r&eacute;essayer." ;
 	public $TitreDocument = "Changer mot de passe membre" ;
 	public $Titre = "Changer mot de passe membre" ;
 	public $NomParamIdMembre = "id" ;

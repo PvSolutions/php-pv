@@ -2,9 +2,9 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class RecouvreMotPasse extends \Pv\ZoneWeb\Script\Script
 {
+	public $FormPrinc ;
 	public $Titre = "Mot de passe oubli&eacute;" ;
 	public $TitreDocument = "Mot de passe oubli&eacute;" ;
 	public $EmailEnvoiRecouvr = '' ;

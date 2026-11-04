@@ -2,7 +2,6 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class Connexion extends \Pv\ZoneWeb\Script\Script
 {
 	public $Titre = "Connexion" ;

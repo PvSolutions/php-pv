@@ -2,9 +2,20 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class EditServeurAD extends \Pv\ZoneWeb\Script\Script
 {
+	public $FormPrinc ;
+	public $FiltreId ;
+	public $FiltreIdEdit ;
+	public $FiltreHote ;
+	public $FiltrePort ;
+	public $FiltreDomain ;
+	public $FiltreDn ;
+	public $FiltreUseV3 ;
+	public $FiltreFollowRefs ;
+	public $FiltreActif ;
+	public $CritrNonVide ;
+	public $CritrExecuter ;
 	public $MaxFiltresEditionParLigne = 1 ;
 	public $NomParamId = "id" ;
 	public $NomParamIdEdit = "id" ;

@@ -2,9 +2,19 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class ListeRoles extends \Pv\ZoneWeb\Script\Script
 {
+	public $TablPrinc ;
+	public $DefColId ;
+	public $FiltreNom ;
+	public $FiltreTitre ;
+	public $DefColNom ;
+	public $DefColTitre ;
+	public $DefColActif ;
+	public $DefColDesc ;
+	public $DefColActs ;
+	public $LienModif ;
+	public $LienSuppr ;
 	public $TitreDocument = "Liste des roles" ;
 	public $Titre = "Liste des roles" ;
 	public $AfficherId = true ;

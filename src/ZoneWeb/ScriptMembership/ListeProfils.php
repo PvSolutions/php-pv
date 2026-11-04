@@ -2,9 +2,17 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class ListeProfils extends \Pv\ZoneWeb\Script\Script
 {
+	public $TablPrinc ;
+	public $DefColId ;
+	public $FiltreTitre ;
+	public $DefColTitre ;
+	public $DefColActif ;
+	public $DefColDesc ;
+	public $DefColActs ;
+	public $LienModif ;
+	public $LienSuppr ;
 	public $TitreDocument = "Liste des profils" ;
 	public $Titre = "Liste des profils" ;
 	public $AfficherId = true ;

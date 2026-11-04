@@ -2,9 +2,26 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class EditMembre extends \Pv\ZoneWeb\Script\Script
 {
+	public $FormPrinc ;
+	public $FiltreId ;
+	public $FiltreIdEdit ;
+	public $FiltreLogin ;
+	public $FiltreMotPasse ;
+	public $FiltreEmail ;
+	public $FiltreNom ;
+	public $FiltrePrenom ;
+	public $FiltreContact ;
+	public $FiltreAdresse ;
+	public $FiltreADActive ;
+	public $FiltreServeurAD ;
+	public $CompServeurAD ;
+	public $FiltreActif ;
+	public $CompProfil ;
+	public $FiltreProfil ;
+	public $CritrNonVide ;
+	public $CritrExecuter ;
 	public $MaxFiltresEditionParLigne = 1 ;
 	public $NomParamId = "id" ;
 	public $NomParamIdEdit = "id_edit" ;

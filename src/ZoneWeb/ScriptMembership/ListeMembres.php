@@ -2,9 +2,20 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class ListeMembres extends \Pv\ZoneWeb\Script\Script
 {
+	public $TablPrinc ;
+	public $DefColId ;
+	public $DefColChangeMp ;
+	public $DefColLogin ;
+	public $DefColNom ;
+	public $DefColPrenom ;
+	public $DefColActif ;
+	public $DefColProfil ;
+	public $DefColActs ;
+	public $LienModif ;
+	public $LienChangeMP ;
+	public $LienSuppr ;
 	public $TitreDocument = "Liste des membres" ;
 	public $Titre = "Liste des membres" ;
 	public $LibelleChangeMP = "Mot de passe" ;

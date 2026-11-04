@@ -2,9 +2,12 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class ChangeMotPasse extends \Pv\ZoneWeb\Script\Script
 {
+	public $FormPrinc ;
+	public $FiltreAncMotPasse ;
+	public $FiltreNouvMotPasse ;
+	public $FiltreConfMotPasse ;
 	public $NomParamAncMotPasse = "anc_mot_passe" ;
 	public $NomParamNouvMotPasse = "nouv_mot_passe" ;
 	public $NomParamConfMotPasse = "conf_mot_passe" ;

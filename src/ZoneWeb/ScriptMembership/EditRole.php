@@ -2,9 +2,20 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class EditRole extends \Pv\ZoneWeb\Script\Script
 {
+	public $FormPrinc ;
+	public $FiltreId ;
+	public $FiltreIdEdit ;
+	public $FiltreCode ;
+	public $FiltreTitre ;
+	public $FiltreDesc ;
+	public $CompDesc ;
+	public $FiltreActif ;
+	public $FiltreProfils ;
+	public $CompProfils ;
+	public $CritrNonVide ;
+	public $CritrExecuter ;
 	public $MaxFiltresEditionParLigne = 1 ;
 	public $NomParamId = "id" ;
 	public $NomParamIdEdit = "id_edit" ;

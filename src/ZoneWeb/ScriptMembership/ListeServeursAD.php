@@ -2,9 +2,19 @@
 
 namespace Pv\ZoneWeb\ScriptMembership ;
 
-#[\AllowDynamicProperties]
 class ListeServeursAD extends \Pv\ZoneWeb\Script\Script
 {
+	public $TablPrinc ;
+	public $DefColId ;
+	public $FiltreHote ;
+	public $DefColHote ;
+	public $DefColPort ;
+	public $DefColDomaine ;
+	public $DefColDn ;
+	public $DefColActif ;
+	public $DefColActs ;
+	public $LienModif ;
+	public $LienSuppr ;
 	public $TitreDocument = "Liste des connexions AD" ;
 	public $Titre = "Liste des connexions AD" ;
 	public $AfficherId = true ;
