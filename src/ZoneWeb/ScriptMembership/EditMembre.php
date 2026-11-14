@@ -142,19 +142,24 @@ class EditMembre extends \Pv\ZoneWeb\Script\Script
 			$this->CompServeurAD->NomColonneValeur = "id" ;
 			$this->CompServeurAD->NomColonneLibelle = "label" ;
 		}
-		$this->FiltreActif = $this->FormPrinc->InsereFltEditHttpPost($this->NomParamActif, $membership->EnableMemberColumn) ;
-		$this->FiltreActif->Libelle = $membership->EnableMemberLabel ;
-		if($this->CibleModification == 3)
+		if($this->CibleModification != 3)
 		{
-			$this->FiltreActif->ValeurParDefaut = $this->ValeurActiveParDefaut ;
-			$this->FiltreActif->Invisible = true ;
+			$this->FiltreActif = $this->FormPrinc->InsereFltEditHttpPost($this->NomParamActif, $membership->EnableMemberColumn) ;
+			$this->FiltreActif->Libelle = $membership->EnableMemberLabel ;
+			$this->FiltreActif->DeclareComposant('\Pv\ZoneWeb\FiltreDonnees\Composant\ZoneSelectBool') ;
+			$this->FiltreActif->ValeurParDefaut = $membership->EnableMemberTrueValue ;
+			$comp = $this->FiltreActif->ObtientComposant() ;
+			if($this->CibleModification == 2)
+			{
+				$this->FiltreActif->Invisible = true ;
+			}
 		}
-		elseif($this->CibleModification == 2)
+		else
 		{
-			$this->FiltreActif->Invisible = true ;
+			// Inscription : le statut actif est imposé côté serveur (ValeurActiveParDefaut),
+			// il ne doit ni être écrasé par EnableMemberTrueValue ni être modifiable via POST.
+			$this->FiltreActif = $this->FormPrinc->InsereFltEditFixe($this->NomParamActif, $this->ValeurActiveParDefaut, $membership->EnableMemberColumn) ;
 		}
-		$this->FiltreActif->DeclareComposant('\Pv\ZoneWeb\FiltreDonnees\Composant\ZoneSelectBool') ;
-		$this->FiltreActif->ValeurParDefaut = $membership->EnableMemberTrueValue ;
 		$this->ChargeFormPrinc() ;
 		$idsProfil = $this->IdsProfilAcceptes ;
 		if($this->IdProfilParDefaut > 0 && ! in_array($this->IdProfilParDefaut, $idsProfil))

@@ -701,6 +701,9 @@ class FormulaireDonnees extends \Pv\ZoneWeb\ComposantRendu\Parametrable
 	protected function ExecuteCommandeSelectionnee()
 	{
 		$this->DetecteCommandeSelectionnee() ;
+		// Casser la référence d'un appel précédent avant de réinitialiser :
+		// sinon « = null » vide aussi l'entrée correspondante de $this->Commandes.
+		unset($this->CommandeSelectionnee) ;
 		$this->CommandeSelectionnee = null ;
 		$this->CommandeSelectionneeExec = 0 ;
 		if($this->ValeurParamIdCommande != "" && isset($this->Commandes[$this->ValeurParamIdCommande]))
@@ -1096,17 +1099,19 @@ form.submit() ;
 		$ctn .= 'var comp = document.getElementById("'.$this->IDInstanceCalc.'") ;
 if(comp !== null)
 {
-var formTemp = comp.getElementsByTagName("form")[0] ;
-for(var i=0; i<formTemp.elements.length; i++)
-{
-	var elem = formTemp.elements[i] ;
-	elem.addEventListener(\'keypress\', function(event) {
-	if (event.keyCode == 13) {
-		'.$contenuJsSurClick.'
-		event.preventDefault() ;
+	var formTemp = comp.getElementsByTagName("form")[0] ;
+	for(var i=0; i<formTemp.elements.length; i++)
+	{
+		var elem = formTemp.elements[i] ;
+		if(elem.tagName.toLowerCase() == "input") {
+			elem.addEventListener(\'keypress\', function(event) {
+				if (event.keyCode == 13) {
+					'.$contenuJsSurClick.'
+					event.preventDefault() ;
+				}
+			});
+		}
 	}
-});
-}
 }' ;
 		return $ctn ;
 	}
@@ -1259,7 +1264,7 @@ for(var i=0; i<formTemp.elements.length; i++)
 	{
 		if($this->EstNul($this->CommandeExecuter))
 		{
-			throw new Exception("La commande 'Executer' n'a pas ete initialisee pour les envois de mail") ;
+			throw new \Exception("La commande 'Executer' n'a pas ete initialisee pour les envois de mail") ;
 			return ;
 		}
 		$actCmd = $this->CommandeExecuter->InsereActCmd("\Pv\ZoneWeb\ActionCommande\FormMail", array()) ;
@@ -1280,7 +1285,7 @@ for(var i=0; i<formTemp.elements.length; i++)
 	{
 		if($this->EstNul($this->CommandeAnnuler))
 		{
-			throw new Exception("La commande 'Annuler' n'a pas ete initialisee avant d'assigner une redirection") ;
+			throw new \Exception("La commande 'Annuler' n'a pas ete initialisee avant d'assigner une redirection") ;
 			return ;
 		}
 		$actCmd = $this->CommandeAnnuler->InsereClasseActCmd("\Pv\ZoneWeb\ActionCommande\RedirectionHttp", array()) ;
@@ -1295,7 +1300,7 @@ for(var i=0; i<formTemp.elements.length; i++)
 		}
 		if($this->EstNul($this->CommandeAnnuler))
 		{
-			throw new Exception("La commande 'Annuler' n'a pas ete initialisee avant d'assigner une redirection") ;
+			throw new \Exception("La commande 'Annuler' n'a pas ete initialisee avant d'assigner une redirection") ;
 			return ;
 		}
 		$actCmd = $this->CommandeAnnuler->InsereClasseActCmd("\Pv\ZoneWeb\ActionCommande\RedirectionHttp", array()) ;
@@ -1315,7 +1320,7 @@ for(var i=0; i<formTemp.elements.length; i++)
 	{
 		if($this->EstNul($this->CommandeExecuter))
 		{
-			throw new Exception("La commande 'Executer' n'a pas ete initialisee avant d'assigner une redirection") ;
+			throw new \Exception("La commande 'Executer' n'a pas ete initialisee avant d'assigner une redirection") ;
 			return ;
 		}
 		$actCmd = $this->CommandeExecuter->InsereClasseActCmd("\Pv\ZoneWeb\ActionCommande\RedirectionHttp", array()) ;
@@ -1330,7 +1335,7 @@ for(var i=0; i<formTemp.elements.length; i++)
 		}
 		if($this->EstNul($this->CommandeExecuter))
 		{
-			throw new Exception("La commande 'Executer' n'a pas ete initialisee avant d'assigner une redirection") ;
+			throw new \Exception("La commande 'Executer' n'a pas ete initialisee avant d'assigner une redirection") ;
 			return ;
 		}
 		$actCmd = $this->CommandeExecuter->InsereClasseActCmd("\Pv\ZoneWeb\ActionCommande\RedirectionHttp", array()) ;
@@ -1378,7 +1383,7 @@ for(var i=0; i<formTemp.elements.length; i++)
 		}
 		if($this->EstNul($this->CommandeExecuter))
 		{
-			throw new Exception("La commande 'Executer' n'a pas ete initialisee avant d'assigner une redirection") ;
+			throw new \Exception("La commande 'Executer' n'a pas ete initialisee avant d'assigner une redirection") ;
 			return ;
 		}
 		$actCmd = $this->CommandeExecuter->InsereClasseActCmd('\Pv\ZoneWeb\ActionCommande\NotifieScript', array()) ;

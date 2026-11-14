@@ -4,6 +4,13 @@ namespace Pv\ZoneWeb\Document ;
 
 class Document
 {
+	/**
+	 * Nom sous lequel le document est enregistré dans ZoneWeb::$DocumentsWeb.
+	 * Renseigné par ZoneWeb::DetecteDocumentWebSelect().
+	 *
+	 * @var string
+	 */
+	public $NomElementZone = "" ;
 	protected function RenduDefsJS(& $zone)
 	{
 		$ctn = '' ;

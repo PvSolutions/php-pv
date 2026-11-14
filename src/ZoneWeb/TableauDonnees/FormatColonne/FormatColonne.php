@@ -41,7 +41,7 @@ noeudCellule.innerHTML = val ;' ;
 	}
 	public function ObtientDonnees($colonne, $ligne)
 	{
-		$valeurCourante = (isset($ligne[$colonne->NomDonnees])) ? $ligne[$colonne->NomDonnees] : '' ;
+		$valeurCourante = ($colonne->NomDonnees !== null && isset($ligne[$colonne->NomDonnees])) ? $ligne[$colonne->NomDonnees] : '' ;
 		$donnees = array_merge($ligne, array('self' => $valeurCourante, 'this' => $valeurCourante)) ;
 		return $donnees ;
 	}

@@ -4,6 +4,8 @@ namespace Pv\ZoneWeb\TableauDonnees ;
 
 class Colonne extends \Pv\Objet\Objet
 {
+	/** Liens d'action (colonne créée par TableauDonnees::InsereDefColActions) */
+	public $Liens = array() ;
 	public $TriPrealable = 0 ;
 	public $OrientationTri = "asc" ;
 	public $NomDonneesTri = "" ;

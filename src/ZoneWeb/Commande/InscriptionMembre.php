@@ -25,9 +25,9 @@ class InscriptionMembre extends AjoutElement
 				$paramsUrlConfirm[$script->NomParamUrlRetour] = $script->ValeurUrlRetour ;
 			}
 			$params["url"] = $script->ObtientUrlParam($paramsUrlConfirm) ;
-			$sujetMail = _parse_pattern($script->SujetMailConfirm, $params) ;
-			$corpsMail = _parse_pattern($script->CorpsMailConfirm, $params) ;
-			send_html_mail($email, $sujetMail, $corpsMail, $script->EmailEnvoiConfirm) ;
+			$sujetMail = \Pv\Misc::_parse_pattern($script->SujetMailConfirm, $params) ;
+			$corpsMail = \Pv\Misc::_parse_pattern($script->CorpsMailConfirm, $params) ;
+			\Pv\Misc::send_html_mail($email, $sujetMail, $corpsMail, $script->EmailEnvoiConfirm) ;
 			$this->ConfirmeSucces($script->MsgSuccesEnvoiMailConfirm) ;
 		}
 		elseif($this->StatutExecution == 1)
@@ -37,20 +37,20 @@ class InscriptionMembre extends AjoutElement
 			{
 				$row["login_member"] = $script->FiltreLogin->Lie() ;
 				$row["password_member"] = $script->FiltreMotPasse->Lie() ;
-				$sujetMail = _parse_pattern($script->SujetMailSuccesConfirm, $row) ;
-				$corpsMail = _parse_pattern($script->CorpsMailSuccesConfirm, $row) ;
-				send_html_mail($email, $sujetMail, $corpsMail, $script->EmailEnvoiConfirm) ;
+				$sujetMail = \Pv\Misc::_parse_pattern($script->SujetMailSuccesConfirm, $row) ;
+				$corpsMail = \Pv\Misc::_parse_pattern($script->CorpsMailSuccesConfirm, $row) ;
+				\Pv\Misc::send_html_mail($email, $sujetMail, $corpsMail, $script->EmailEnvoiConfirm) ;
 			}
 			if($script->ConnecterNouveauMembre == 1 || ($script->AutoriserUrlsRetour== 1 && $script->ValeurUrlRetour != ''))
 			{
 				$script->AutoConnecteNouveauMembre($row["MEMBER_ID"]) ;
 				if($script->AutoriserUrlsRetour== 1 && $script->ValeurUrlRetour != '')
 				{
-					redirect_to($script->ValeurUrlRetour) ;
+					\Pv\Misc::redirect_to($script->ValeurUrlRetour) ;
 				}
 				else
 				{
-					redirect_to($script->UrlAutoConnexionMembre) ;
+					\Pv\Misc::redirect_to($script->UrlAutoConnexionMembre) ;
 				}
 			}
 			else

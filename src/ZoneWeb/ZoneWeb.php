@@ -190,13 +190,13 @@ class ZoneWeb extends \Pv\IHM\Zone
 	}
 	public function ObtientUrl()
 	{
+		if($this->ApplicationParent->UrlRacine != '')
+		{
+			return $this->ApplicationParent->UrlRacine."/".$this->CheminFichierRelatif ;
+		}
 		if($this->ApplicationParent->EnModeConsole())
 		{
-			if($this->ApplicationParent->UrlRacine != '')
-			{
-				return $this->ApplicationParent->UrlRacine."/".$this->CheminFichierRelatif ;
-			}
-			elseif($this->ApplicationParent->NomElementActif == $this->NomElementApplication)
+			if($this->ApplicationParent->NomElementActif == $this->NomElementApplication)
 			{
 				return $_SERVER["argv"][0] ;
 			}
@@ -693,7 +693,7 @@ class ZoneWeb extends \Pv\IHM\Zone
 				$params = array() ;
 				if($this->ScriptConnexion->AutoriserUrlsRetour == 1)
 				{
-					$params[$this->ScriptConnexion->NomParamUrlRetour] = get_current_url() ;
+					$params[$this->ScriptConnexion->NomParamUrlRetour] = \Pv\Misc::get_current_url() ;
 				}
 				\Pv\Misc::redirect_to($this->ScriptConnexion->ObtientUrlParam($params)) ;
 			}
@@ -717,6 +717,7 @@ class ZoneWeb extends \Pv\IHM\Zone
 			$nomDocWeb = $nomDocsWeb[0] ;
 		}
 		$this->DocumentWebSelect = $this->DocumentsWeb[$nomDocWeb] ;
+		$this->DocumentWebSelect->NomElementZone = $nomDocWeb ;
 	}
 	public function RenduDocumentWebActive()
 	{
@@ -1111,7 +1112,12 @@ window.print() ;
 		$this->DetermineEnvironnement($script) ;
 		$this->ExecuteRequeteSoumise($script) ;
 		// $script->PrepareRendu() ;
-		$this->PrepareComposantsRendu() ;
+		// Les composants (formulaires, tableaux) exécutent leur commande soit ici, soit au rendu
+		// (quand PreparerComposants est faux) : jamais les deux, sinon la commande s'exécute deux fois.
+		if($this->PreparerComposants)
+		{
+			$this->PrepareComposantsRendu() ;
+		}
 		$this->ScriptPourRendu = $script ;
 		$this->RenduEnCours = 1 ;
 		if($this->ValeurParamActionAppelee !== false)
