@@ -5,17 +5,15 @@ namespace Pv\InterfPaiement\CinetpayV2 ;
 /**
  * CinetPay (API Checkout v2), en redirection vers le guichet CinetPay.
  *
- * Déroulement :
+ * Déroulement (le reste est commun, voir \Pv\InterfPaiement\Passerelle) :
  *  1. SoumetTransaction : initialisation côté serveur (POST {UrlApi}/payment, clé API jamais envoyée au navigateur),
  *     puis redirection vers la page de paiement CinetPay (payment_url). État : paiement_en_attente.
  *  2. Notification serveur à serveur (?resultat=notifie) : x-token vérifié (HMAC SHA-256, clé secrète) si la clé
  *     secrète est renseignée, puis statut demandé à CinetPay (POST {UrlApi}/payment/check). Réponse 200.
- *  3. Retour du client (?resultat=paiement_termine) : statut demandé à CinetPay ; page d'attente tant qu'il
- *     n'est pas tranché. Le contenu posté par le navigateur n'est jamais pris pour preuve de paiement.
- *  4. Tâche ctrlTransacts : vérifie les paiements restés en attente, expire ceux sans réponse.
+ *  3. Retour du client et tâche ctrlTransacts : statut demandé à CinetPay.
  * Un paiement n'est réussi que si CinetPay renvoie ACCEPTED avec le montant et la devise attendus.
  */
-class CinetpayV2 extends \Pv\InterfPaiement\InterfPaiement
+class CinetpayV2 extends \Pv\InterfPaiement\Passerelle
 {
 	public $ApiKeyCompteMarchand = "" ;
 	public $SiteIdCompteMarchand = "" ;
@@ -29,17 +27,7 @@ class CinetpayV2 extends \Pv\InterfPaiement\InterfPaiement
 	public $CheminImage = "https://cinetpay.com/images/logo.png" ;
 	/** Table de suivi détaillé des échanges (facultative : vide pour ne rien y écrire) */
 	public $NomTableTransactCinetpay = "transaction_cinetpay2" ;
-	/** Adresse de l'API (modifiable pour un serveur de test) */
 	public $UrlApi = "https://api-checkout.cinetpay.com/v2" ;
-	/** Délai des appels à l'API, en secondes */
-	public $DelaiHttp = 20 ;
-	/** Au-delà (heures), un paiement toujours en attente chez CinetPay est expiré */
-	public $DelaiExpirTransact = 24 ;
-	/** Au-delà (heures), une transaction jamais transmise à CinetPay est expirée */
-	public $DelaiExpirNonSoumise = 1 ;
-	/** Page d'attente au retour du client : rafraîchissement (secondes) et nombre d'essais */
-	public $IntervalleAttente = 5 ;
-	public $MaxEssaisAttente = 24 ;
 	/** Champs de la notification concaténés, dans cet ordre, pour le x-token */
 	public $ChampsSignature = array(
 		'cpm_site_id', 'cpm_trans_id', 'cpm_trans_date', 'cpm_amount', 'cpm_currency', 'signature',
@@ -48,25 +36,17 @@ class CinetpayV2 extends \Pv\InterfPaiement\InterfPaiement
 	) ;
 	/** Devises sans décimales, dont le montant doit être un multiple de 5 */
 	public $DevisesMultiple5 = array('XOF', 'XAF') ;
-	protected $FichVerrou = null ;
-	protected $CheminVerrou = "" ;
-	/** @var array<string,mixed>|null dernière réponse de vérification */
-	protected $DerniereVerif = null ;
 	public function CreeBdCinetpay()
 	{
 		return $this->CreeBdTransaction() ;
 	}
-	public function UrlPaiementNotif()
-	{
-		return $this->UrlRacine()."?".$this->NomParamResultat."=".urlencode($this->ValeurParamNotifie) ;
-	}
-	public function UrlPaiementRetour()
-	{
-		return $this->UrlRacine()."?".$this->NomParamResultat."=".urlencode($this->ValeurParamTermine)."&idTransact=".urlencode($this->_Transaction->IdTransaction) ;
-	}
 	public function NomFournisseur()
 	{
 		return "cinetpay_v2" ;
+	}
+	public function LibellePrestataire()
+	{
+		return "CinetPay" ;
 	}
 	protected function CreeTransaction()
 	{
@@ -82,28 +62,14 @@ class CinetpayV2 extends \Pv\InterfPaiement\InterfPaiement
 		$compte->SecretKey = $this->SecretKeyCompteMarchand ;
 		return $compte ;
 	}
-	/** Les identifiants peuvent être renseignés après la construction (configuration de l'application) */
 	protected function SynchroniseCompte()
 	{
 		$this->_CompteMarchand->ApiKey = $this->ApiKeyCompteMarchand ;
 		$this->_CompteMarchand->SiteId = $this->SiteIdCompteMarchand ;
 		$this->_CompteMarchand->SecretKey = $this->SecretKeyCompteMarchand ;
 	}
-	protected function CreeClientHttp()
-	{
-		$client = new \Pv\InterfPaiement\ClientHttp() ;
-		$client->Delai = $this->DelaiHttp ;
-		return $client ;
-	}
-	/**
-	 * Coordonnées du client (nom, e-mail, téléphone…) : à compléter par l'application.
-	 * Requises par CinetPay pour le paiement par carte.
-	 */
-	protected function CompleteClient(& $transaction)
-	{
-	}
 
-	// ----- 1. Initialisation -----
+	// ----- Initialisation -----
 
 	protected function PrepareTransaction()
 	{
@@ -209,76 +175,50 @@ class CinetpayV2 extends \Pv\InterfPaiement\InterfPaiement
 		exit ;
 	}
 
-	// ----- 2. Vérification du statut auprès de CinetPay -----
+	// ----- Statut -----
 
-	/**
-	 * Interroge CinetPay et met à jour l'état : paiement_reussi, paiement_echoue, paiement_annule,
-	 * paiement_exception (montant ou devise différents), paiement_expire ; sinon l'état reste en attente.
-	 */
-	protected function VerifieStatut()
+	protected function InterrogeStatut()
 	{
-		$this->SynchroniseCompte() ;
 		$t = $this->_Transaction ;
-		$age = intval(date("U")) - intval($t->TimestampCreation) ;
-		if($t->JetonPaiement == "")
-		{
-			// Jamais transmise à CinetPay (initialisation refusée, ou client parti avant la redirection)
-			if(! in_array($this->_EtatExecution->Id, $this->EtatsFinals) && $t->TimestampCreation > 0 && $age > $this->DelaiExpirNonSoumise * 3600)
-			{
-				$this->DefinitEtatExecution("paiement_expire", "Transaction jamais transmise à CinetPay") ;
-			}
-			return ;
-		}
 		$rep = $this->CreeClientHttp()->PostJson($this->UrlApi."/payment/check", array(
 			"apikey" => $this->_CompteMarchand->ApiKey,
 			"site_id" => $this->_CompteMarchand->SiteId,
 			"transaction_id" => $t->IdTransaction,
 		)) ;
 		$d = is_array($rep->Donnees) ? $rep->Donnees : array() ;
-		$this->DerniereVerif = $d ;
 		$this->Journalise("vérification ".$t->IdTransaction." : ".$this->ResumeReponse($rep)) ;
 		if(! $rep->Aboutie() || count($d) == 0)
 		{
-			return ;
+			return null ;
 		}
 		$code = isset($d["code"]) ? strval($d["code"]) : "" ;
 		$data = (isset($d["data"]) && is_array($d["data"])) ? $d["data"] : array() ;
-		$statut = isset($data["status"]) ? strtoupper(strval($data["status"])) : "" ;
-		$message = trim((isset($d["message"]) ? $d["message"] : "").((isset($data["description"]) && is_scalar($data["description"])) ? " - ".$data["description"] : "")) ;
-		if($code == "00" && $statut == "ACCEPTED")
+		$etat = isset($data["status"]) ? strtoupper(strval($data["status"])) : "" ;
+		$s = new \Pv\InterfPaiement\StatutPasserelle() ;
+		$s->Brut = $d ;
+		$s->Message = trim((isset($d["message"]) ? $d["message"] : "").((isset($data["description"]) && is_scalar($data["description"])) ? " - ".$data["description"] : "")) ;
+		$s->Montant = isset($data["amount"]) ? intval(round(floatval($data["amount"]))) : null ;
+		// CinetPay renvoie toujours la devise : absente, elle ne peut pas être contrôlée
+		$s->Devise = isset($data["currency"]) ? strtoupper(strval($data["currency"])) : "?" ;
+		$s->MoyenPaiement = isset($data["payment_method"]) ? (string) $data["payment_method"] : "" ;
+		$s->DatePaiement = isset($data["payment_date"]) ? (string) $data["payment_date"] : "" ;
+		if($code == "00" && $etat == "ACCEPTED")
 		{
-			$montant = isset($data["amount"]) ? intval(round(floatval($data["amount"]))) : -1 ;
-			$devise = isset($data["currency"]) ? strtoupper(strval($data["currency"])) : "" ;
-			$t->MoyenPaiement = isset($data["payment_method"]) ? (string) $data["payment_method"] : "" ;
-			$t->DatePaiement = isset($data["payment_date"]) ? (string) $data["payment_date"] : "" ;
-			if($montant == intval($t->Montant) && $devise == strtoupper($t->Monnaie))
-			{
-				$this->DefinitEtatExecution("paiement_reussi") ;
-			}
-			else
-			{
-				$this->DefinitEtatExecution("paiement_exception", "Montant ou devise différents : reçu ".$montant." ".$devise.", attendu ".intval($t->Montant)." ".$t->Monnaie) ;
-			}
+			$s->Statut = \Pv\InterfPaiement\StatutPasserelle::REUSSI ;
 		}
-		elseif($statut == "REFUSED")
+		elseif($etat == "REFUSED")
 		{
-			$this->DefinitEtatExecution("paiement_echoue", "Paiement refusé (".$message.")") ;
+			$s->Statut = \Pv\InterfPaiement\StatutPasserelle::ECHOUE ;
 		}
-		elseif($statut == "CANCELED" || $statut == "CANCELLED" || $code == "627")
+		elseif($etat == "CANCELED" || $etat == "CANCELLED" || $code == "627")
 		{
-			$this->DefinitEtatExecution("paiement_annule", "Paiement annulé (".$message.")") ;
+			$s->Statut = \Pv\InterfPaiement\StatutPasserelle::ANNULE ;
 		}
-		elseif($t->TimestampCreation > 0 && $age > $this->DelaiExpirTransact * 3600)
-		{
-			$this->DefinitEtatExecution("paiement_expire", "Aucune confirmation de CinetPay après ".$this->DelaiExpirTransact." h (".$message.")") ;
-		}
-		else
-		{
-			// En attente du client (WAITING_FOR_CUSTOMER, PENDING…) : on attend la notification ou le prochain contrôle
-			$this->_EtatExecution->MessageErreur = $message ;
-			return ;
-		}
-		$this->SuitTransactCinetpay("verification", null, $d) ;
+		return $s ;
+	}
+	protected function ApresVerification($statut)
+	{
+		$this->SuitTransactCinetpay("verification", null, $statut->Brut) ;
 	}
 	/** Résumé d'une réponse pour le journal (jamais la clé API) */
 	protected function ResumeReponse($rep)
@@ -301,73 +241,7 @@ class CinetpayV2 extends \Pv\InterfPaiement\InterfPaiement
 		return implode(" ", $elts) ;
 	}
 
-	// ----- Chargement et verrou d'une transaction -----
-
-	protected function ChargeTransaction($idTransaction)
-	{
-		$idTransaction = trim((string) $idTransaction) ;
-		if($idTransaction == "")
-		{
-			return false ;
-		}
-		$bd = $this->CreeBdTransaction() ;
-		$lgn = $bd->FetchSqlRow(
-			"select * from ".$bd->EscapeTableName($this->NomTableTransaction)." where id_transaction=".$bd->ParamPrefix."id and nom_interf_paiemt=".$bd->ParamPrefix."nom",
-			array("id" => $idTransaction, "nom" => $this->NomElementApplication)
-		) ;
-		if(! is_array($lgn) || count($lgn) == 0)
-		{
-			return false ;
-		}
-		$this->_Transaction = $this->CreeTransaction() ;
-		$this->_Transaction->ImporteParLgn($lgn) ;
-		$this->_EtatExecution->Id = $lgn["id_etat"] ;
-		$this->_EtatExecution->TimestampCapt = $lgn["timestamp_etat"] ;
-		$this->_EtatExecution->MessageErreur = $lgn["msg_erreur_etat"] ;
-		return true ;
-	}
-	/**
-	 * Sérialise le traitement d'une même transaction (notification et retour du client simultanés).
-	 * Le verrou est libéré à la fin du script ou au verrou suivant.
-	 */
-	protected function Verrouille($idTransaction, $bloquant=true)
-	{
-		$chemin = sys_get_temp_dir()."/pv_cinetpay_".md5($this->SiteIdCompteMarchand."|".$idTransaction).".lock" ;
-		if($this->FichVerrou !== null && $this->CheminVerrou == $chemin)
-		{
-			return true ;
-		}
-		$f = @fopen($chemin, "c") ;
-		if($f === false)
-		{
-			return true ;
-		}
-		if(! flock($f, $bloquant ? LOCK_EX : (LOCK_EX | LOCK_NB)))
-		{
-			fclose($f) ;
-			return false ;
-		}
-		$this->Deverrouille() ;
-		$this->FichVerrou = $f ;
-		$this->CheminVerrou = $chemin ;
-		return true ;
-	}
-	protected function Deverrouille()
-	{
-		if($this->FichVerrou !== null)
-		{
-			flock($this->FichVerrou, LOCK_UN) ;
-			fclose($this->FichVerrou) ;
-			$this->FichVerrou = null ;
-		}
-	}
-	/** Le paiement est acquis (ou à examiner) : plus besoin de redemander à CinetPay */
-	protected function EtatAcquis()
-	{
-		return in_array($this->_EtatExecution->Id, array("paiement_reussi", "paiement_exception")) ;
-	}
-
-	// ----- 3. Notification serveur à serveur -----
+	// ----- Notification serveur à serveur -----
 
 	protected function SignatureNotificationValide()
 	{
@@ -418,98 +292,7 @@ class CinetpayV2 extends \Pv\InterfPaiement\InterfPaiement
 			$this->RepondNotification(401, "Signature invalide") ;
 			return ;
 		}
-		$this->Verrouille($idTransaction) ;
-		if(! $this->ChargeTransaction($idTransaction))
-		{
-			$this->Journalise("notification ".$idTransaction." : transaction inconnue") ;
-			$this->RepondNotification(404, "Transaction inconnue") ;
-			return ;
-		}
-		if(! $this->EtatAcquis())
-		{
-			$this->VerifieStatut() ;
-			if(in_array($this->_EtatExecution->Id, $this->EtatsFinals))
-			{
-				$this->ConfirmeSelonEtatModeServeur() ;
-			}
-		}
-		$this->RepondNotification(200) ;
-	}
-
-	// ----- 4. Retour du client -----
-
-	protected function RestaureTransactionEnCours()
-	{
-		$this->DetermineResultatPaiement() ;
-		if($this->ValeurParamResultat == "")
-		{
-			return ;
-		}
-		$idTransaction = \Pv\Misc::_POST_def("transaction_id") ;
-		if($idTransaction == "")
-		{
-			$idTransaction = \Pv\Misc::_GET_def("idTransact") ;
-		}
-		if($idTransaction == "")
-		{
-			$this->RestaureTransactionSession() ;
-			$idTransaction = $this->_Transaction->IdTransaction ;
-		}
-		$this->Verrouille($idTransaction) ;
-		if(! $this->ChargeTransaction($idTransaction))
-		{
-			$this->_EtatExecution->Id = "transaction_invalide" ;
-			$this->_EtatExecution->MessageErreur = "Transaction introuvable" ;
-			$this->AfficheErreurHtml() ;
-			exit ;
-		}
-		if(! $this->EtatAcquis())
-		{
-			$this->VerifieStatut() ;
-		}
-	}
-	protected function TransactionEnCours()
-	{
-		return 0 ;
-	}
-	protected function ConfirmeTransactionEnAttente()
-	{
-		$essai = max(0, intval(\Pv\Misc::_GET_def("essai"))) ;
-		$urlSuivante = ($essai < $this->MaxEssaisAttente) ? $this->UrlPaiementRetour()."&essai=".($essai + 1) : "" ;
-		echo $this->CtnPageAttente($urlSuivante) ;
-	}
-	/**
-	 * Page affichée tant que CinetPay n'a pas tranché.
-	 *
-	 * @param string $urlSuivante URL de rafraîchissement ; vide quand on cesse d'attendre
-	 */
-	protected function CtnPageAttente($urlSuivante)
-	{
-		return '<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-'.(($urlSuivante != "") ? '<meta http-equiv="refresh" content="'.intval($this->IntervalleAttente).';url='.htmlspecialchars($urlSuivante).'">' : '').'
-<title>'.htmlspecialchars($this->TitreSoumetFormPaiement).'</title>
-</head>
-<body align="center">
-<h3>'.htmlspecialchars($this->TitreSoumetFormPaiement).'</h3>
-<p>'.(($urlSuivante != "") ? 'V&eacute;rification de votre paiement en cours, veuillez patienter...' : 'Votre paiement est en cours de confirmation. Il sera pris en compte d&egrave;s sa validation.').'</p>
-</body>
-</html>' ;
-	}
-
-	// ----- 5. Tâche de contrôle -----
-
-	protected function ControleTransactionEnAttente()
-	{
-		if(! $this->Verrouille($this->_Transaction->IdTransaction, false))
-		{
-			return ;
-		}
-		$this->SynchroniseCompte() ;
-		$this->VerifieStatut() ;
+		$this->TraiteNotificationTransaction($idTransaction) ;
 	}
 
 	// ----- Suivi détaillé (table facultative) -----

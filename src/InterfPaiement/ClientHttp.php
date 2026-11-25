@@ -29,6 +29,17 @@ class ClientHttp
 
 	/**
 	 * @param string $url
+	 * @param array<int,string> $entetes
+	 * @return ReponseHttp
+	 */
+	public function Get($url, $entetes=array())
+	{
+		$entetes[] = "Accept: application/json" ;
+		return $this->Envoie("GET", $url, "", $entetes) ;
+	}
+
+	/**
+	 * @param string $url
 	 * @param array<string,mixed> $donnees
 	 * @param array<int,string> $entetes
 	 * @return ReponseHttp
@@ -53,9 +64,12 @@ class ClientHttp
 		if(function_exists('curl_init'))
 		{
 			$ch = curl_init($url) ;
+			if($methode != "GET")
+			{
+				curl_setopt($ch, CURLOPT_POSTFIELDS, $corps) ;
+			}
 			curl_setopt_array($ch, array(
 				CURLOPT_CUSTOMREQUEST => $methode,
-				CURLOPT_POSTFIELDS => $corps,
 				CURLOPT_HTTPHEADER => $entetes,
 				CURLOPT_RETURNTRANSFER => true,
 				CURLOPT_FOLLOWLOCATION => false,
@@ -81,7 +95,7 @@ class ClientHttp
 		{
 			$ctx = stream_context_create(array(
 				"http" => array(
-					"method" => $methode, "header" => implode("\r\n", $entetes), "content" => $corps,
+					"method" => $methode, "header" => implode("\r\n", $entetes), "content" => ($methode != "GET") ? $corps : "",
 					"timeout" => $this->Delai, "ignore_errors" => true, "follow_location" => 0,
 				),
 				"ssl" => array("verify_peer" => $this->VerifierTls, "verify_peer_name" => $this->VerifierTls),
