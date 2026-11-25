@@ -48,8 +48,30 @@ class ServiceVendu
 	public function Annule(& $transaction)
 	{
 	}
+	/** Confirmation sans navigateur (notification du prestataire, tâche de contrôle) */
+	protected function EnModeServeur()
+	{
+		return $this->InterfPaiemtParent !== null && ! empty($this->InterfPaiemtParent->ModeServeur) ;
+	}
+	/**
+	 * Redirige le navigateur ; sans navigateur, termine simplement le service.
+	 *
+	 * @param string $url
+	 */
+	protected function Redirige($url)
+	{
+		if($this->EnModeServeur())
+		{
+			throw new \Pv\InterfPaiement\FinServiceVendu($url) ;
+		}
+		\Pv\Misc::redirect_to($url) ;
+	}
 	protected function AfficheBoiteDialogue($niveau, $titre, $message="")
 	{
+		if($this->EnModeServeur())
+		{
+			throw new \Pv\InterfPaiement\FinServiceVendu($titre) ;
+		}
 		echo '<!doctype html>
 <html>
 <head>

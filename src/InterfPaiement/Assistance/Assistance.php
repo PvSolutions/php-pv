@@ -59,7 +59,7 @@ class Assistance extends \Pv\InterfPaiement\InterfPaiement
 			}
 			unset($_SESSION["paiement_assistance_en_cours"]) ;
 		}
-		else
+		elseif($this->ValeurParamResultat != "")
 		{
 			$this->DefinitEtatExecution("paiement_echoue", "Requete de paiement incorrecte") ;
 		}

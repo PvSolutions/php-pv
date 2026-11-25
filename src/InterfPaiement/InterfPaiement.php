@@ -27,11 +27,24 @@ class InterfPaiement extends \Pv\IHM\IHM
 	public $MsgPaiementNonFinalise = "Votre paiement a r&eacute;ussi, mais aucune action n'a &eacute;t&eacute; trouv&eacute;e pour le suivi." ;
 	public $CheminRelatifRepTransacts = "." ;
 	public $AfficherErreurs404 = 0 ;
+	/** Valeur du paramètre résultat pour les notifications serveur à serveur du prestataire (IPN, webhook) */
+	protected $ValeurParamNotifie = "notifie" ;
+	/**
+	 * Vrai pendant une confirmation sans navigateur (notification du prestataire, tâche de contrôle) :
+	 * les services vendus lèvent FinServiceVendu au lieu de rediriger ou d'afficher une page.
+	 */
+	public $ModeServeur = false ;
+	/** Fichier journal des échanges avec le prestataire (vide : error_log). Jamais de clé secrète dedans. */
+	public $CheminJournal = "" ;
+	/** États après lesquels plus rien ne change */
+	protected $EtatsFinals = array('paiement_reussi', 'paiement_annule', 'paiement_echoue', 'paiement_expire', 'paiement_exception') ;
 	public $TitresEtatExecution = array(
 		"paiement_annule" => "Annul&eacute;",
 		"paiement_termine" => "Termin&eacute;",
 		"paiement_echoue" => "Echou&eacute;",
 		"paiement_reussi" => "R&eacute;ussi",
+		"paiement_en_attente" => "En attente",
+		"paiement_expire" => "Expir&eacute;",
 	) ;
 	public $TitreEtatExecutionNonTrouve = "En cours" ;
 	protected $FltIdTransactPaie = null ;
@@ -42,13 +55,13 @@ class InterfPaiement extends \Pv\IHM\IHM
 	}
 	protected function UrlRacine()
 	{
+		if($this->ApplicationParent->UrlRacine != '')
+		{
+			return $this->ApplicationParent->UrlRacine."/".$this->CheminFichierRelatif ;
+		}
 		if($this->ApplicationParent->EnModeConsole())
 		{
-			if($this->ApplicationParent->UrlRacine != '')
-			{
-				return $this->ApplicationParent->UrlRacine."/".$this->CheminFichierRelatif ;
-			}
-			elseif($this->ApplicationParent->NomElementActif == $this->NomElementApplication)
+			if($this->ApplicationParent->NomElementActif == $this->NomElementApplication)
 			{
 				return $_SERVER["argv"][0] ;
 			}
@@ -470,6 +483,11 @@ class InterfPaiement extends \Pv\IHM\IHM
 		}
 		else
 		{
+			$this->Journalise("transaction ".$this->_Transaction->IdTransaction." réussie sans service vendu pour le suivi") ;
+			if($this->ModeServeur)
+			{
+				throw new \Pv\InterfPaiement\FinServiceVendu("service vendu introuvable") ;
+			}
 			echo '<p style="color:red">'.$this->MsgPaiementNonFinalise.'</p>' ;
 			exit ;
 		}
@@ -557,8 +575,150 @@ class InterfPaiement extends \Pv\IHM\IHM
 			unset($_SESSION[$this->NomElementApplication."_id_transaction"]) ;
 		}
 	}
+	/**
+	 * Lance la confirmation (succès, échec, annulation, attente) qui correspond à l'état courant.
+	 *
+	 * @param bool $avecAttente appelle ConfirmeTransactionEnAttente si l'état n'est pas final
+	 */
+	protected function ConfirmeSelonEtat($avecAttente=true)
+	{
+		if($this->TransactionEffectuee())
+		{
+			if($this->TransactionReussie())
+			{
+				$this->ConfirmeTransactionReussieAuto() ;
+				$this->ConfirmeTransactionReussie() ;
+			}
+			else
+			{
+				$this->ConfirmeTransactionEchoueeAuto() ;
+				$this->ConfirmeTransactionEchouee() ;
+			}
+		}
+		elseif($this->TransactionAnnulee())
+		{
+			$this->ConfirmeTransactionAnnuleeAuto() ;
+			$this->ConfirmeTransactionAnnulee() ;
+		}
+		elseif($avecAttente)
+		{
+			$this->ConfirmeTransactionEnAttente() ;
+		}
+		$this->TermineTransaction() ;
+	}
+	/**
+	 * Confirmation sans navigateur : les redirections et pages des services vendus sont neutralisées.
+	 *
+	 * @return bool faux si une erreur inattendue s'est produite
+	 */
+	protected function ConfirmeSelonEtatModeServeur()
+	{
+		$modeAvant = $this->ModeServeur ;
+		$this->ModeServeur = true ;
+		$ok = true ;
+		try
+		{
+			$this->ConfirmeSelonEtat(false) ;
+		}
+		catch(\Pv\InterfPaiement\FinServiceVendu $e)
+		{
+		}
+		catch(\Throwable $e)
+		{
+			$ok = false ;
+			$this->Journalise("confirmation de la transaction ".$this->_Transaction->IdTransaction." : ".$e->getMessage()) ;
+		}
+		$this->ModeServeur = $modeAvant ;
+		return $ok ;
+	}
+	/**
+	 * Notification serveur à serveur du prestataire (?resultat=notifie) : à implémenter par l'interface.
+	 * Elle doit vérifier l'état auprès du prestataire, jamais se fier au seul contenu reçu.
+	 */
+	protected function TraiteNotification()
+	{
+		$this->RepondNotification(404, "Notifications non prises en charge") ;
+	}
+	protected function RepondNotification($codeHttp, $texte="OK")
+	{
+		while(ob_get_level() > 0)
+		{
+			ob_end_clean() ;
+		}
+		if(! headers_sent())
+		{
+			header_remove("Location") ;
+			http_response_code($codeHttp) ;
+			header("Content-Type: text/plain; charset=utf-8") ;
+		}
+		echo $texte ;
+	}
+	protected function ExecuteNotification()
+	{
+		ignore_user_abort(true) ;
+		$this->ModeServeur = true ;
+		// Garde-fou : un exit() oublié dans un service vendu ne doit pas renvoyer une redirection au prestataire
+		$etat = new \stdClass() ;
+		$etat->Repondu = false ;
+		$interf = $this ;
+		register_shutdown_function(function() use ($etat, $interf) {
+			if(! $etat->Repondu)
+			{
+				$interf->RepondNotificationFinale() ;
+			}
+		}) ;
+		ob_start() ;
+		try
+		{
+			$this->TraiteNotification() ;
+		}
+		catch(\Pv\InterfPaiement\FinServiceVendu $e)
+		{
+			$this->RepondNotification(200) ;
+		}
+		catch(\Throwable $e)
+		{
+			$this->Journalise("notification : ".$e->getMessage()) ;
+			$this->RepondNotification(500, "Erreur") ;
+		}
+		$etat->Repondu = true ;
+		while(ob_get_level() > 0)
+		{
+			ob_end_flush() ;
+		}
+	}
+	/** @internal appelée à l'arrêt du script si la notification n'a pas répondu normalement */
+	public function RepondNotificationFinale()
+	{
+		$this->RepondNotification(200) ;
+	}
+	/**
+	 * Journal des échanges avec le prestataire.
+	 *
+	 * @param string $message
+	 */
+	public function Journalise($message)
+	{
+		$ligne = "[".$this->NomElementApplication."] ".$message ;
+		if($this->CheminJournal == "")
+		{
+			error_log($ligne) ;
+			return ;
+		}
+		$dossier = dirname($this->CheminJournal) ;
+		if(! is_dir($dossier))
+		{
+			@mkdir($dossier, 0777, true) ;
+		}
+		@file_put_contents($this->CheminJournal, date("Y-m-d H:i:s")." ".$ligne."\n", FILE_APPEND | LOCK_EX) ;
+	}
 	public function Execute()
 	{
+		if(isset($_GET[$this->NomParamResultat]) && $_GET[$this->NomParamResultat] === $this->ValeurParamNotifie)
+		{
+			$this->ExecuteNotification() ;
+			return ;
+		}
 		session_start();
 		$this->VideCfgsTransactsExpirs() ;
 		$this->RestaureTransactionEnCours() ;
@@ -568,32 +728,13 @@ class InterfPaiement extends \Pv\IHM\IHM
 			{
 				return ;
 			}
-			if($this->TransactionEffectuee())
-			{
-				if($this->TransactionReussie())
-				{
-					$this->ConfirmeTransactionReussieAuto() ;
-					$this->ConfirmeTransactionReussie() ;
-				}
-				else
-				{
-					$this->ConfirmeTransactionEchoueeAuto() ;
-					$this->ConfirmeTransactionEchouee() ;
-				}
-			}
-			elseif($this->TransactionAnnulee())
-			{
-				$this->ConfirmeTransactionAnnuleeAuto() ;
-				$this->ConfirmeTransactionAnnulee() ;
-			}
-			else
-			{
-				$this->ConfirmeTransactionEnAttente() ;
-			}
-			$this->TermineTransaction() ;
+			$this->ConfirmeSelonEtat(true) ;
 			return ;
 		}
-		$this->DefinitEtatExecution("verification_en_cours", "Verification de la conformite du paiement demande") ;
+		// Pas d'enregistrement ici : la transaction soumise n'est pas encore chargée (sinon ligne vide en base)
+		$this->_EtatExecution->Id = "verification_en_cours" ;
+		$this->_EtatExecution->TimestampCapt = date("U") ;
+		$this->_EtatExecution->MessageErreur = "Verification de la conformite du paiement demande" ;
 		$this->DetermineTransactionSoumise() ;
 		$this->PrepareTransaction() ;
 		if($this->_EtatExecution->Id == "verification_ok")
@@ -681,32 +822,24 @@ class InterfPaiement extends \Pv\IHM\IHM
 				$this->_Transaction->ImporteParLgn($lgnTransact) ;
 				$this->_EtatExecution->Id = $lgnTransact["id_etat"] ;
 				$this->_EtatExecution->TimestampCapt = $lgnTransact["timestamp_etat"] ;
-				$this->ControleTransactionEnAttente() ;
-				if(! in_array($this->_EtatExecution->Id, array('paiement_reussi', 'paiement_annule', 'paiement_echoue', 'paiement_expire', 'paiement_exception')))
+				$this->_EtatExecution->MessageErreur = $lgnTransact["msg_erreur_etat"] ;
+				try
 				{
-					$this->DefinitEtatExecution("verification_ok") ;
+					$this->ControleTransactionEnAttente() ;
+				}
+				catch(\Throwable $e)
+				{
+					$this->Journalise("contrôle de la transaction ".$this->_Transaction->IdTransaction." : ".$e->getMessage()) ;
+				}
+				if(! in_array($this->_EtatExecution->Id, $this->EtatsFinals))
+				{
+					// Pas encore tranchée : on garde l'état d'attente propre à l'interface, on repousse le prochain contrôle
+					$this->DefinitEtatExecution(($this->_EtatExecution->Id == "paiement_en_attente") ? "paiement_en_attente" : "verification_ok", $this->_EtatExecution->MessageErreur) ;
 				}
 				else
 				{
-					if($this->TransactionEffectuee())
-					{
-						if($this->TransactionReussie())
-						{
-							$this->ConfirmeTransactionReussieAuto() ;
-							$this->ConfirmeTransactionReussie() ;
-						}
-						else
-						{
-							$this->ConfirmeTransactionEchoueeAuto() ;
-							$this->ConfirmeTransactionEchouee() ;
-						}
-					}
-					elseif($this->TransactionAnnulee())
-					{
-						$this->ConfirmeTransactionAnnuleeAuto() ;
-						$this->ConfirmeTransactionAnnulee() ;
-					}
-					$this->TermineTransaction() ;
+					// Pas de navigateur : redirections et pages des services vendus neutralisées
+					$this->ConfirmeSelonEtatModeServeur() ;
 				}
 			}
 		}
