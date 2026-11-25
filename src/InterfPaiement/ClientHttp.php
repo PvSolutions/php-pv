@@ -24,7 +24,8 @@ class ClientHttp
 	{
 		$entetes[] = "Content-Type: application/json" ;
 		$entetes[] = "Accept: application/json" ;
-		return $this->Envoie("POST", $url, json_encode($donnees), $entetes) ;
+		// Corps vide : objet JSON « {} » (json_encode(array()) donnerait « [] »)
+		return $this->Envoie("POST", $url, (is_array($donnees) && count($donnees) == 0) ? "{}" : json_encode($donnees), $entetes) ;
 	}
 
 	/**
