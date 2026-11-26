@@ -12,6 +12,9 @@ class GestTaches extends \Pv\Objet\Objet
 	public $Activer = 1 ;
 	public function EstPret()
 	{
+		if(dirname($this->ZoneParent->ObtientCheminFichierRelatif()) == "") {
+			return false ;
+		}
 		return ($this->Activer == 1 && is_dir($this->ObtientCheminDossierTaches())) ;
 	}
 	public function AdopteZone($nom, & $zone)

@@ -122,6 +122,8 @@ class XML_HTMLSax3_ClosingTagState {
 * @access protected
 */
 class XML_HTMLSax3_OpeningTagState {
+    /** Déclarée pour PHP 8.2+ (propriétés dynamiques obsolètes) */
+    public $attrs = array() ;
     /**
     * Handles attributes
     * @param string attribute name
