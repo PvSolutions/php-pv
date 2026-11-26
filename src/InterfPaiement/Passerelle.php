@@ -326,6 +326,11 @@ class Passerelle extends InterfPaiement
 	 *
 	 * @param string $urlSuivante URL de rafraîchissement ; vide quand on cesse d'attendre
 	 */
+	/** Consigne à rappeler au client sur la page d'attente (ex. valider sur son téléphone) ; vide par défaut */
+	public function MessageAttente()
+	{
+		return "" ;
+	}
 	protected function CtnPageAttente($urlSuivante)
 	{
 		return '<!doctype html>
@@ -338,6 +343,7 @@ class Passerelle extends InterfPaiement
 </head>
 <body align="center">
 <h3>'.htmlspecialchars($this->Titre).'</h3>
+'.(($this->MessageAttente() != "") ? '<p><strong>'.htmlspecialchars($this->MessageAttente()).'</strong></p>' : '').'
 <p>'.(($urlSuivante != "") ? 'V&eacute;rification de votre paiement en cours, veuillez patienter...' : 'Votre paiement est en cours de confirmation. Il sera pris en compte d&egrave;s sa validation.').'</p>
 </body>
 </html>' ;
