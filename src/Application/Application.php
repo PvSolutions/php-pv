@@ -2,13 +2,13 @@
 
 namespace Pv\Application ;
 
-#[\AllowDynamicProperties]
 class Application extends \Pv\Objet\Objet
 {
+	/** Lus par \Pv\Application\Element */
 	public $CheminIconeElem = "images/icone-elem-app.png" ;
 	public $CheminMiniatureElem = "images/miniature-elem-app.png" ;
 	public $ValeurUniteTache = 5 ;
-	public $AutoDetectChemRelFichierActif = 1 ;
+	public $AutoDetectChemRelFichierActif = true ;
 	public $ModelesOperation = array() ;
 	public $IHMs = array() ;
 	public $SystTrad ;
@@ -36,6 +36,13 @@ class Application extends \Pv\Objet\Objet
 	public $MessageAucunElement = "Aucun element declare dans l'application" ;
 	public $MessageElementNonTrouve = "Aucun element ne correspond a ce fichier" ;
 	public $CheminDossierRacine ;
+	public $ChargerDotenv = true ;
+	public function __construct()
+	{
+		$this->InitDotenv() ;
+		$this->InitConfigStatique() ;
+		$this->InitConfig() ;
+	}
 	public function ObtientChemRelRegServsPersists()
 	{
 		return dirname(__FILE__)."/".$this->CheminFichierRelatif."/".$this->ChemRelRegServsPersists ;
@@ -45,6 +52,39 @@ class Application extends \Pv\Objet\Objet
 		if(! $this->DebogageActive)
 		{
 			return ;
+		}
+	}
+	protected function InitDotenv()
+	{
+		if(! $this->ChargerDotenv)
+		{
+			return ;
+		}
+		$chemFich = dirname(__FILE__)."/".$this->CheminFichierRelatif."/.env" ;
+		if(! file_exists($chemFich)) {
+			return ;
+		}
+		$lines = file($chemFich);
+		foreach ($lines as $line) {
+			if(trim($line) == "" || strpos(trim($line), '#') === 0) {
+				continue ;
+			}
+			$attrs = explode('=', $line, 2);
+			$key = trim($attrs[0]);
+			$value = (isset($attrs[1])) ? trim($attrs[1]) : "" ;
+			if(strpos($value, '"') === 0) {
+				$value = preg_replace('/^"/', "", $value) ;
+				$value = preg_replace('/"$/', "", $value) ;
+			}
+			elseif(stripos($value, "'") === 0) {
+				$value = preg_replace("/^'|'$/", "", $value) ;
+			}
+			if (array_key_exists($key, $_SERVER) || array_key_exists($key, $_ENV)) {
+				continue ;
+			}
+			putenv(sprintf('%s=%s', $key, $value));
+			$_ENV[$key] = $value;
+			$_SERVER[$key] = $value;
 		}
 	}
 	public function ChargeConfig()
@@ -314,7 +354,7 @@ class Application extends \Pv\Objet\Objet
 			$this->CheminFichierAbsolu .= "/".$this->CheminFichierRelatif ;
 		}
 		$this->CheminFichierAbsolu = realpath($this->CheminFichierAbsolu) ;
-		if($this->AutoDetectChemRelFichierActif == 0)
+		if($this->AutoDetectChemRelFichierActif == false)
 		{
 			$this->CheminFichierElementActif = $this->CheminFichierElementActifFixe ;
 			return ;
@@ -327,6 +367,7 @@ class Application extends \Pv\Objet\Objet
 		{
 			$this->CheminFichierElementActif = $_SERVER["SCRIPT_FILENAME"] ;
 		}
+		
 		$this->CheminFichierElementActif = realpath($this->CheminFichierElementActif) ;
 		// echo "Chemin actif : ".$this->CheminFichierElementActif."\n" ;
 	}
