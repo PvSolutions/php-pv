@@ -322,15 +322,13 @@ for(var i=1; i<=totalElems; i++)
 		if($this->ChoixMultiple == false)
 		{
 			$lignes = $this->FournisseurDonnees->RechExacteElements($this->FiltresSelection, $this->NomColonneValeur, $this->Valeur) ;
-			// print_r($this->FournisseurDonnees) ;
 		}
 		else
 		{
 			$lignes = $this->FournisseurDonnees->SelectElements(array(), $this->FiltresSelection) ;
 		}
-		// print_r($this->FournisseurDonnees) ;
 		$etiquette = '' ;
-		if(count($lignes) > 0)
+		if(is_array($lignes) && count($lignes) > 0)
 		{
 			foreach($lignes as $i => $ligne)
 			{

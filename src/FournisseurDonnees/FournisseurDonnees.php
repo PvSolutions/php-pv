@@ -72,15 +72,19 @@ class FournisseurDonnees extends \Pv\Objet\Objet
 	}
 	public function RechExacteElements($filtres, $nomColonne, $valeur)
 	{
+		return [] ;
 	}
 	public function RechsExactesElements($filtres, $nomColonne, $valeurs)
 	{
+		return [] ;
 	}
 	public function RechPartielleElements($filtres, $nomColonnes, $valeur)
 	{
+		return [] ;
 	}
 	public function RechDebuteElements($filtres, $nomColonnes, $valeur)
 	{
+		return [] ;
 	}
 	public function EncodeEntiteHtml($valeur)
 	{

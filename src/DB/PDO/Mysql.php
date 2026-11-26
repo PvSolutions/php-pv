@@ -72,7 +72,11 @@ class Mysql extends \Pv\DB\Native\Mysql
 				$res = 1 ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\PDOException $ex)
+		{
+			$this->SetConnectionException($ex->getMessage()) ;
+		}
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -126,7 +130,11 @@ class Mysql extends \Pv\DB\Native\Mysql
 				$res = 1 ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\PDOException $ex)
+		{
+			$this->SetConnectionException($ex->getMessage()) ;
+		}
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 		}
@@ -143,7 +151,16 @@ class Mysql extends \Pv\DB\Native\Mysql
 		{
 			$this->StoredProcQuery = $this->StoredProcConnection->query($this->CallStoredProcSql($procName, $params)) ;
 		}
-		catch(PDOException $ex)
+		catch(\PDOException $ex)
+		{
+			$this->SetConnectionException($ex->getMessage()) ;
+			if(isset($res) && is_object($res))
+			{
+				$res->closeCursor() ;
+				$res = false ;
+			}
+		}
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 			if(isset($res) && is_object($res))
@@ -172,9 +189,10 @@ class Mysql extends \Pv\DB\Native\Mysql
 	}
 	function & OpenQuery($sql, $params=array())
 	{
+		$res = false ;
 		if(! $this->InitConnection())
 		{
-			return false ;
+			return $res ;
 		}
 		$this->ClearConnectionException() ;
 		foreach($params as $name => $val)
@@ -187,7 +205,6 @@ class Mysql extends \Pv\DB\Native\Mysql
 		$exceptionMsg = '' ;
 		$this->CaptureQuery($sql, $params) ;
 		$this->FixCharacterEncoding() ;
-		$res = false ;
 		try
 		{
 			$res = $this->Connection->prepare($sql) ;
@@ -241,6 +258,15 @@ class Mysql extends \Pv\DB\Native\Mysql
 			}
 			$res = false ;
 		}
+		catch(\Exception $ex)
+		{
+			$this->SetConnectionException($ex->getMessage()) ;
+			if(is_object($res))
+			{
+				$res->closeCursor() ;
+			}
+			$res = false ;
+		}
 		return $res ;
 	}
 	function ReadQuery(&$res)
@@ -254,7 +280,12 @@ class Mysql extends \Pv\DB\Native\Mysql
 				$row = array_map(array(& $this, "DecodeRowValue"), $row) ;
 			}
 		}
-		catch(Exception $ex)
+		catch(\PDOException $ex)
+		{
+			$this->SetConnectionException($ex->getMessage()) ;
+			$row = false ;
+		}
+		catch(\Exception $ex)
 		{
 			$this->SetConnectionException($ex->getMessage()) ;
 			$row = false ;
@@ -275,7 +306,10 @@ class Mysql extends \Pv\DB\Native\Mysql
 				}
 			}
 		}
-		catch(Exception $ex)
+		catch(\PDOException $ex)
+		{
+		}
+		catch(\Exception $ex)
 		{
 		}
 		$this->AutoFinalConnection() ;
