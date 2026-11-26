@@ -5,7 +5,7 @@ namespace Pv\ZoneWeb\FiltreDonnees\Composant\Select2 ;
 class ActSupport extends \Pv\ZoneWeb\Action\ResultatJson
 {
 	protected $TermeRech ;
-	public $RechercheParDebut = true ;
+	public $RechercheParDebut = false ;
 	protected function ConstruitResultat()
 	{
 		$comp = & $this->ComposantRenduParent ;
@@ -32,11 +32,23 @@ class ActSupport extends \Pv\ZoneWeb\Action\ResultatJson
 		{
 			$this->Resultat->items = $fourn->RechPartielleElements($filtres, $colonnes, $this->TermeRech) ;
 		}
-		if(count($this->Resultat->items) > $comp->MaxElemsParPage)
+		// print_r($fourn) ;
+		if(is_null($this->Resultat->items))
 		{
-			array_splice($this->Resultat->items, $comp->MaxElemsParPage) ;
+			$this->Resultat->items = [
+				[
+					$comp->NomColonneValeur => $comp->ValeurElementHorsLigne,
+					$comp->NomColonneLibelle => "Exception SQL : ".$fourn->BaseDonnees->ConnectionException
+				]
+			] ;
+		}
+		else
+		{
+			if(count($this->Resultat->items) > $comp->MaxElemsParPage)
+			{
+				array_splice($this->Resultat->items, $comp->MaxElemsParPage) ;
+			}
 		}
 		$this->Resultat->total_count = count($this->Resultat->items) ;
-		// print_r($fourn) ;
 	}
 }

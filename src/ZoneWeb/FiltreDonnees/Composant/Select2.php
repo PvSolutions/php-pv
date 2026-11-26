@@ -9,6 +9,8 @@ class Select2 extends EditeurJQuery
 	public $FournisseurDonnees ;
 	public $NomColonneLibelle ;
 	public $NomColonneValeur ;
+	public $AliasColonneLibelle ;
+	public $AliasColonneValeur ;
 	public $NomsColonneExtra = array() ;
 	public $ActSupport ;
 	public $Largeur = '100%' ;
@@ -19,7 +21,7 @@ class Select2 extends EditeurJQuery
 	public $InclureElementHorsLigne = 0 ;
 	public $ValeurElementHorsLigne = "" ;
 	public $LibelleElementHorsLigne = "" ;
-	public $RechercheParDebut = 1 ;
+	public $RechercheParDebut = false ;
 	public $ParamsActSupport = array() ;
 	public function & CreeFiltreRef($nom, & $filtreRef)
 	{
@@ -344,9 +346,9 @@ more: (params.page * '.$this->MaxElemsParPage.') < data.total_count
 };' ;
 		$this->FonctsInst[] = new FonctInstJQuery("ajax.processResults", array("data", "params"), $ctnFonctProcRes) ;
 		$this->CfgInst->placeholder = $this->EspaceReserve ;
-		if($this->InclureElementHorsLigne == 1)
+		if($this->InclureElementHorsLigne == true)
 		{
-			$this->CfgInst->placeholder = new PvCfgPlaceholderSelect2() ;
+			$this->CfgInst->placeholder = new Select2\CfgPlaceholder() ;
 			$this->CfgInst->placeholder->id = $this->ValeurElementHorsLigne ;
 			$this->CfgInst->placeholder->text = $this->LibelleElementHorsLigne ;
 		}

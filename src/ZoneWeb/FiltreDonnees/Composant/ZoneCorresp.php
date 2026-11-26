@@ -30,7 +30,7 @@ class ZoneCorresp extends \Pv\ZoneWeb\FiltreDonnees\Composant\ZoneEtiquette
 				$this->Libelle = $this->LibelleNonTrouve ;
 			}
 		}
-		return '<span id="'.$this->IDInstanceCalc.'">'.$etiquette.'</span>' ;
+		// return '<span id="'.$this->IDInstanceCalc.'">'.$etiquette.'</span>' ;
 	}
 	public function RenduEtiquette()
 	{

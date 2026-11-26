@@ -31,4 +31,21 @@ class ZoneSelectBool extends \Pv\ZoneWeb\FiltreDonnees\Composant\ZoneBoiteSelect
 		$this->NomColonneLibelle = $this->FournisseurDonnees->NomAttributLibelle ;
 		return parent::RenduDispositif() ;
 	}
+	public function RenduEtiquette()
+	{
+		$this->FournisseurDonnees = new \Pv\FournisseurDonnees\Booleen() ;
+		if($this->ValeurVrai != "")
+			$this->FournisseurDonnees->ValeurVrai = $this->ValeurVrai ;
+		if($this->ValeurFaux != "")
+			$this->FournisseurDonnees->ValeurFaux = $this->ValeurFaux ;
+		if($this->LibelleVrai != "")
+			$this->FournisseurDonnees->LibelleVrai = $this->LibelleVrai ;
+		if($this->LibelleFaux != "")
+			$this->FournisseurDonnees->LibelleFaux = $this->LibelleFaux ;
+		$this->FournisseurDonnees->ChargeConfig() ;
+		$this->FournisseurDonnees->RequeteSelection = $this->FournisseurDonnees->NomCleBool ;
+		$this->NomColonneValeur = $this->FournisseurDonnees->NomAttributValeur ;
+		$this->NomColonneLibelle = $this->FournisseurDonnees->NomAttributLibelle ;
+		return parent::RenduEtiquette() ;
+	}
 }

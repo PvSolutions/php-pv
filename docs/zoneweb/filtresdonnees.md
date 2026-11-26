@@ -20,7 +20,8 @@ $ValeurVide | Valeur NULLE du filtre.
 $ValeurParDefaut | Valeur par défaut
 $NePasLierParametre | Renvoie toujours la valeur par défaut du filtre.
 $NomParametreLie | Nom du paramètre soumis par http
-$NePasLireColonne | N'utilise pas la valeur de la colonne liée sur le paramètre. Utilisée dans les formulaires de données.
+$NePasLireColonne | N'affecte pas la valeur de la colonne liée sur le paramètre. Utilisée dans les formulaires de données.
+$NePasLierColonne | Ne met pas à jour la colonne liée dans la base de données. Utilisée dans les formulaires de données.
 $AliasParametreDonnees | Expression pour decoder la valeur de la colonne liée. Ex. UNHEX(&lt;self&gt;)
 $ExpressionDonnees | Condition SQL lorsque le filtre est utilisé dans une recherche. Ex : MON_CHAMP = &lt;self&gt;
 $NomColonneLiee | Nom de la colonne dans la table, pour un filtre d'édition
